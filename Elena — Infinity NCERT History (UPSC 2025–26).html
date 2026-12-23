@@ -1,0 +1,3436 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Elena — Infinity NCERT History</title>
+<style>
+  /* ==========================================================================
+     1. DESIGN TOKENS & WCAG AA CONTRAST PALETTE (ZERO-CDN, SYSTEM FONTS)
+     ========================================================================== */
+  :root {
+    --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+    /* Dark Mode Default (WCAG AA >= 4.5:1) */
+    --bg: #0b1120;
+    --surface: #111827;
+    --surface-2: #1e293b;
+    --surface-3: #273549;
+    --border: #334155;
+    --text: #f8fafc;
+    --text-muted: #cbd5e1;
+    --accent: #6366f1;
+    --accent-hover: #4f46e5;
+    --accent-soft: rgba(99, 102, 241, 0.18);
+    --ok: #10b981;
+    --ok-soft: rgba(16, 185, 129, 0.16);
+    --warn: #f59e0b;
+    --warn-soft: rgba(245, 158, 11, 0.16);
+    --err: #ef4444;
+    --err-soft: rgba(239, 68, 68, 0.16);
+    --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    --radius: 14px;
+  }
+
+  [data-theme="light"] {
+    --bg: #f6f4ef;
+    --surface: #ffffff;
+    --surface-2: #f1efe9;
+    --surface-3: #e5e2d9;
+    --border: #cbd5e1;
+    --text: #0f172a;
+    --text-muted: #475569;
+    --accent: #4338ca;
+    --accent-hover: #3730a3;
+    --accent-soft: rgba(67, 56, 202, 0.11);
+    --ok: #059669;
+    --ok-soft: rgba(5, 150, 105, 0.12);
+    --warn: #b45309;
+    --warn-soft: rgba(180, 83, 9, 0.12);
+    --err: #dc2626;
+    --err-soft: rgba(220, 38, 38, 0.11);
+    --shadow: 0 3px 14px rgba(15, 23, 42, 0.08);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    width: 100%;
+    overflow-x: hidden;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 15px;
+    line-height: 1.55;
+    touch-action: manipulation;
+  }
+
+  .mono { font-family: var(--font-mono); }
+  .text-muted { color: var(--text-muted); }
+  .hidden { display: none !important; }
+
+  /* Skeleton Shimmer Loader */
+  #skeleton-loader {
+    max-width: 1140px;
+    margin: 18px auto;
+    padding: 0 14px;
+  }
+  .skel-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px;
+  }
+  .skel-line {
+    height: 16px;
+    border-radius: 8px;
+    background: linear-gradient(90deg, var(--surface-2) 25%, var(--surface-3) 50%, var(--surface-2) 75%);
+    background-size: 200% 100%;
+    animation: shimmer 1.2s infinite;
+    margin-bottom: 12px;
+  }
+  @keyframes shimmer { 0% { background-position: 200% 0; } 100% { background-position: -200% 0; } }
+
+  /* ==========================================================================
+     2. TOP HEADER & RESPONSIVE NAV (ZERO COLLAPSE AT 1920px, 768px & 320px)
+     ========================================================================== */
+  .top-header {
+    position: sticky;
+    top: 0;
+    z-index: 40;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 8px 12px;
+    padding-top: max(8px, env(safe-area-inset-top, 0px));
+  }
+  .header-inner {
+    max-width: 1140px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+    text-decoration: none;
+    color: var(--text);
+    min-width: 0;
+  }
+  .brand-mark {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent), #2563eb);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .brand-text-wrap { min-width: 0; }
+  .brand-title-full {
+    display: none;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .brand-title-short {
+    display: block;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .brand-sub {
+    display: none;
+    font-size: 12px;
+    color: var(--text-muted);
+    white-space: nowrap;
+  }
+
+  .desktop-nav {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    background: var(--surface-2);
+    padding: 4px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+  }
+
+  .header-actions {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-shrink: 0;
+  }
+
+  .exam-toggle {
+    display: inline-flex;
+    align-items: center;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 2px;
+  }
+  .exam-btn {
+    min-height: 40px;
+    min-width: 46px;
+    padding: 0 10px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s;
+  }
+  .exam-btn.active { background: var(--accent); color: #fff; }
+  .exam-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+  .icon-btn {
+    position: relative;
+    min-width: 44px;
+    min-height: 44px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    padding: 0;
+  }
+  .icon-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .icon-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+  .icon-badge {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    min-width: 16px;
+    height: 16px;
+    border-radius: 999px;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    font-weight: 800;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 4px;
+  }
+
+  /* Mobile/Tablet Bottom Navigation (<900px) */
+  .mobile-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 45;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    padding: 4px 4px calc(6px + env(safe-area-inset-bottom, 0px));
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 2px;
+    box-shadow: 0 -4px 18px rgba(0, 0, 0, 0.22);
+  }
+  .nav-btn {
+    min-height: 48px;
+    min-width: 44px;
+    border: none;
+    background: transparent;
+    color: var(--text-muted);
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 2px;
+    padding: 4px 2px;
+    transition: background 0.15s, color 0.15s;
+  }
+  .nav-btn.active { background: var(--accent-soft); color: var(--accent); }
+
+  @media (min-width: 900px) {
+    .brand { min-width: 220px; }
+    .brand-title-full { display: block; }
+    .brand-title-short { display: none; }
+    .desktop-nav { display: flex; }
+    .desktop-nav .nav-btn {
+      flex-direction: row;
+      gap: 6px;
+      min-height: 40px;
+      padding: 0 12px;
+      font-size: 13px;
+    }
+    .mobile-nav { display: none; }
+  }
+  @media (min-width: 1100px) {
+    .brand-sub { display: block; }
+  }
+
+  /* ==========================================================================
+     3. MAIN LAYOUT, 2-COLUMN DESKTOP RAIL, CARDS & CONTROLS
+     ========================================================================== */
+  .app-main {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 14px 12px calc(92px + env(safe-area-inset-bottom, 0px));
+  }
+  @media (min-width: 900px) {
+    .app-main { padding: 18px 20px 36px; }
+  }
+
+  .practice-layout {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .side-rail { display: none; }
+  @media (min-width: 1180px) {
+    .practice-layout { grid-template-columns: minmax(0, 740px) 340px; justify-content: space-between; }
+    .side-rail { display: block; position: sticky; top: 74px; }
+  }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px;
+    box-shadow: var(--shadow);
+    margin-bottom: 14px;
+  }
+  @media (min-width: 641px) {
+    .card { padding: 22px 24px; }
+  }
+
+  .notice-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    border: 1px solid var(--warn);
+    background: var(--warn-soft);
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .notice-banner.info { border-color: var(--accent); background: var(--accent-soft); }
+
+  .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .mb-1 { margin-bottom: 6px; }
+  .mb-2 { margin-bottom: 10px; }
+  .mb-3 { margin-bottom: 14px; }
+  .mt-2 { margin-top: 10px; }
+  .mt-3 { margin-top: 14px; }
+
+  .grid-2 { display: grid; grid-template-columns: 1fr; gap: 10px; }
+  .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  @media (min-width: 641px) {
+    .grid-2 { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .grid-4 { grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  }
+
+  /* Buttons (All >= 44px height, 48px primary) */
+  .btn {
+    min-height: 44px;
+    padding: 0 14px;
+    border-radius: 11px;
+    border: 1px solid transparent;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    transition: opacity 0.15s, background 0.15s, border-color 0.15s;
+  }
+  .btn:disabled { opacity: 0.45; cursor: not-allowed; }
+  .btn-primary { min-height: 48px; background: var(--accent); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--accent-hover); }
+  .btn-ok { min-height: 48px; background: var(--ok); color: #fff; }
+  .btn-err { min-height: 48px; background: var(--err); color: #fff; }
+  .btn-warn { background: var(--warn); color: #0f172a; }
+  .btn-ghost { background: var(--surface-2); color: var(--text); border-color: var(--border); }
+  .btn-ghost:hover:not(:disabled) { border-color: var(--accent); }
+  .btn-full { width: 100%; }
+
+  /* Mode Bar (Short labels for 320px) */
+  .mode-bar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .mode-pill {
+    min-height: 46px;
+    border-radius: 11px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 13.5px;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .mode-pill.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Quick Filter Chips (Cleanly wrapped, zero scrollbar, >=44px tap height) */
+  .filter-strip {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 10px;
+  }
+  .chip {
+    min-height: 44px;
+    padding: 0 12px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-muted);
+    font-family: inherit;
+    font-size: 12.5px;
+    font-weight: 700;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .chip.active { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+
+  /* Unified Stats + Marking Scheme Bar */
+  .stats-bar {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 10px 14px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+  }
+  .stats-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .stats-bar strong { color: var(--text); }
+  .saved-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--ok);
+  }
+  .saved-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); display: inline-block; }
+
+  /* Badges / Pills (>=12px) */
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 10px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    background: var(--surface-2);
+    color: var(--text-muted);
+    border: 1px solid var(--border);
+  }
+  .pill-accent { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .pill-ok { background: var(--ok-soft); color: var(--ok); border-color: transparent; }
+  .pill-warn { background: var(--warn-soft); color: var(--warn); border-color: transparent; }
+  .pill-err { background: var(--err-soft); color: var(--err); border-color: transparent; }
+
+  /* Question Typography & Blocks */
+  .q-stem {
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.48;
+    margin: 10px 0 14px;
+  }
+  .stmt-box {
+    padding: 11px 13px;
+    border-radius: 10px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    margin-bottom: 8px;
+    font-size: 14.5px;
+    line-height: 1.48;
+  }
+  .stmt-label {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--accent);
+    display: inline-block;
+    margin-right: 6px;
+  }
+
+  /* Responsive Pairs Table (Stacks cleanly at 320px, zero horizontal scroll) */
+  .pairs-list {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin-bottom: 14px;
+    background: var(--surface-2);
+  }
+  .pair-head {
+    display: none;
+    grid-template-columns: 1fr 1.35fr;
+    gap: 10px;
+    padding: 8px 12px;
+    background: var(--surface-3);
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 800;
+    color: var(--text-muted);
+    text-transform: uppercase;
+  }
+  .pair-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+  .pair-row:last-child { border-bottom: none; }
+  .pair-k { font-weight: 700; color: var(--text); }
+  .pair-v { color: var(--text-muted); }
+  @media (min-width: 520px) {
+    .pair-head { display: grid; }
+    .pair-row { grid-template-columns: 1fr 1.35fr; gap: 12px; }
+  }
+
+  /* Option Cards (52-56px height) */
+  .opt-list { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+  .opt-btn {
+    width: 100%;
+    min-height: 54px;
+    padding: 11px 14px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: left;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: border-color 0.15s, background 0.15s;
+  }
+  .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+  .opt-key {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background: var(--surface-3);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 13px;
+    font-weight: 800;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .opt-btn.is-selected { border-color: var(--accent); background: var(--accent-soft); }
+  .opt-btn.is-selected .opt-key { background: var(--accent); color: #fff; }
+  .opt-btn.is-correct { border-color: var(--ok); background: var(--ok-soft); }
+  .opt-btn.is-correct .opt-key { background: var(--ok); color: #fff; }
+  .opt-btn.is-wrong { border-color: var(--err); background: var(--err-soft); }
+  .opt-btn.is-wrong .opt-key { background: var(--err); color: #fff; }
+  .opt-btn.is-dim { opacity: 0.58; }
+  .opt-btn.opt-e { border-style: dashed; border-color: var(--warn); }
+  .opt-btn.opt-e .opt-key { background: var(--warn); color: #0f172a; }
+
+  /* Explanation Panel */
+  .exp-panel {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .exp-box {
+    padding: 13px 15px;
+    border-radius: 11px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    font-size: 14px;
+    line-height: 1.55;
+  }
+  .warn-box {
+    padding: 12px 14px;
+    border-radius: 11px;
+    background: var(--err-soft);
+    border: 1px solid var(--err);
+    font-size: 13.5px;
+    font-weight: 600;
+    line-height: 1.45;
+  }
+
+  /* Pause Overlay */
+  .pause-overlay {
+    padding: 36px 20px;
+    text-align: center;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px dashed var(--accent);
+  }
+
+  /* Inputs (16px minimum prevents iOS Safari zoom) */
+  input[type="text"], select, textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 12px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: inherit;
+    font-size: 16px;
+  }
+  input[type="text"]:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+  .err-text { color: var(--err); font-size: 13px; font-weight: 700; }
+
+  /* Palette Grid (>= 44px cells, colour + symbols) */
+  .palette-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 7px;
+  }
+  .pal-btn {
+    min-height: 46px;
+    border-radius: 10px;
+    border: 1.5px solid var(--border);
+    background: var(--surface-2);
+    color: var(--text);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    line-height: 1.15;
+  }
+  .pal-btn.cur { border-color: var(--accent); box-shadow: 0 0 0 2px var(--accent-soft); }
+  .pal-btn.ans { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+  .pal-btn.rev { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+
+  /* Chapter Cards with SVG Progress Ring */
+  .chapter-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    margin-bottom: 8px;
+  }
+  .ring-wrap { position: relative; width: 44px; height: 44px; flex-shrink: 0; }
+  .ring-label {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 800;
+  }
+
+  /* Modals */
+  .modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    background: rgba(2, 6, 23, 0.74);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+  }
+  @media (min-width: 641px) {
+    .modal-backdrop { align-items: center; padding: 16px; }
+  }
+  .modal-box {
+    width: 100%;
+    max-width: 520px;
+    max-height: 88vh;
+    overflow-y: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px 20px 0 0;
+    padding: 18px 16px calc(20px + env(safe-area-inset-bottom, 0px));
+    box-shadow: 0 -8px 32px rgba(0, 0, 0, 0.45);
+  }
+  @media (min-width: 641px) {
+    .modal-box { border-radius: 16px; padding: 22px; }
+  }
+
+  /* Toast (Bottom-center ABOVE bottom nav, NEVER overlaps header) */
+  #toast {
+    position: fixed;
+    bottom: calc(74px + env(safe-area-inset-bottom, 0px));
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 80;
+    background: var(--text);
+    color: var(--bg);
+    padding: 10px 18px;
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+    max-width: 92vw;
+    text-align: center;
+  }
+  @media (min-width: 900px) {
+    #toast { bottom: 24px; }
+  }
+
+  /* Footer (Legible WCAG AA) */
+  .app-footer {
+    text-align: center;
+    font-size: 12.5px;
+    color: var(--text-muted);
+    padding: 18px 12px 8px;
+    border-top: 1px solid var(--border);
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+
+<noscript>
+  <div style="padding:20px;margin:16px;border:2px solid #ef4444;border-radius:12px;background:#fef2f2;color:#991b1b;font-family:sans-serif;">
+    <strong>JavaScript is required.</strong> Please enable JavaScript in your browser to run Elena — Infinity NCERT History.
+  </div>
+</noscript>
+
+<!-- ========================================================================
+     STICKY TOP HEADER
+     ======================================================================== -->
+<header class="top-header">
+  <div class="header-inner">
+    <a class="brand" href="#/practice" id="brand-link">
+      <div class="brand-mark" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      </div>
+      <div class="brand-text-wrap">
+        <div class="brand-title-full">Elena — Infinity NCERT History</div>
+        <div class="brand-title-short">Elena &middot; NCERT</div>
+        <div class="brand-sub">R. S. Sharma &middot; Satish Chandra</div>
+      </div>
+    </a>
+
+    <!-- Desktop Navigation (>=900px) -->
+    <nav class="desktop-nav" aria-label="Primary Navigation">
+      <button class="nav-btn" data-route="#/practice">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span>Practice</span>
+      </button>
+      <button class="nav-btn" data-route="#/chapters">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+        <span>Chapters</span>
+      </button>
+      <button class="nav-btn" data-route="#/challenge">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span>Challenge</span>
+      </button>
+      <button class="nav-btn" data-route="#/dna">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+        <span>DNA</span>
+      </button>
+      <button class="nav-btn" data-route="#/mistakes">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span>Mistakes</span>
+      </button>
+    </nav>
+
+    <div class="header-actions">
+      <div class="exam-toggle" role="group" aria-label="Exam Scoring Mode">
+        <button class="exam-btn" id="btn-mode-UPSC" data-exam="UPSC">UPSC</button>
+        <button class="exam-btn" id="btn-mode-BPSC" data-exam="BPSC">BPSC</button>
+      </div>
+
+      <button class="icon-btn" id="btn-open-filter" aria-label="Open Filters" title="Filter Questions">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"/></svg>
+        <span class="icon-badge hidden" id="filter-count-badge">0</span>
+      </button>
+
+      <button class="icon-btn" id="btn-toggle-theme" aria-label="Toggle Dark/Light Theme" title="Toggle Theme">
+        <svg id="svg-sun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+        <svg id="svg-moon" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Skeleton Loader (hidden once JS mounts) -->
+<div id="skeleton-loader">
+  <div class="skel-card">
+    <div class="skel-line" style="width:35%;"></div>
+    <div class="skel-line" style="width:92%;height:22px;"></div>
+    <div class="skel-line" style="width:85%;height:48px;"></div>
+    <div class="skel-line" style="width:85%;height:48px;"></div>
+    <div class="skel-line" style="width:85%;height:48px;"></div>
+  </div>
+</div>
+
+<div id="toast" class="hidden" role="status" aria-live="polite"></div>
+
+<!-- ========================================================================
+     MAIN VIEWPORT
+     ======================================================================== -->
+<main class="app-main hidden" id="main-wrap">
+  <div id="banners-slot"></div>
+  <div id="app-root"></div>
+  <footer class="app-footer">
+    <strong>Elena by Abhishek</strong> &middot; Offline NCERT Prelims Trainer (R. S. Sharma &amp; Satish Chandra)
+  </footer>
+</main>
+
+<!-- ========================================================================
+     FIXED BOTTOM NAVIGATION (<900px: Phones & 768px Tablets)
+     ======================================================================== -->
+<nav class="mobile-nav" aria-label="Mobile Navigation">
+  <button class="nav-btn" data-route="#/practice">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+    <span>Practice</span>
+  </button>
+  <button class="nav-btn" data-route="#/chapters">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+    <span>Chapters</span>
+  </button>
+  <button class="nav-btn" data-route="#/challenge">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+    <span>Challenge</span>
+  </button>
+  <button class="nav-btn" data-route="#/dna">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    <span>DNA</span>
+  </button>
+  <button class="nav-btn" data-route="#/mistakes">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+    <span>Mistakes</span>
+  </button>
+</nav>
+
+<div id="modal-slot"></div>
+
+<script>
+'use strict';
+
+/* ============================================================================
+   1. INLINE SVG ICONS
+   ============================================================================ */
+const SVG = {
+  check: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>',
+  cross: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>',
+  arrowRight: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>',
+  arrowLeft: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>',
+  bookmark: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+  bookmarkFill: '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>',
+  flag: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"/><line x1="4" y1="22" x2="4" y2="15"/></svg>',
+  lock: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>',
+  grid: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>',
+  share: '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>',
+  clock: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>',
+  pause: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>',
+  play: '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>'
+};
+
+/* ============================================================================
+   2. SAFE STORAGE (elena_ncert_history_v4) & DETERMINISTIC PRNG
+   ============================================================================ */
+const STORAGE_KEY = 'elena_ncert_history_v4';
+const SafeStorage = (() => {
+  let ok = true;
+  let mem = {};
+  try {
+    const t = '__elena_test__';
+    window.localStorage.setItem(t, '1');
+    window.localStorage.removeItem(t);
+  } catch (e) { ok = false; }
+  return {
+    get available() { return ok; },
+    get(k) {
+      if (ok) { try { return window.localStorage.getItem(k); } catch (e) { ok = false; } }
+      return mem[k] || null;
+    },
+    set(k, v) {
+      mem[k] = v;
+      if (ok) { try { window.localStorage.setItem(k, v); } catch (e) { ok = false; } }
+    }
+  };
+})();
+
+function fnv1a(str) {
+  let h = 2166136261 >>> 0;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+function mulberry32(seedStr) {
+  let a = fnv1a(seedStr);
+  return function() {
+    a |= 0;
+    a = (a + 0x6D2B79F5) | 0;
+    let t = Math.imul(a ^ (a >>> 15), 1 | a);
+    t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+const rInt = (rng, n) => Math.floor(rng() * n);
+const rPick = (rng, arr) => arr[rInt(rng, arr.length)];
+function rShuffle(rng, arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = rInt(rng, i + 1);
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+const rSample = (rng, arr, n) => rShuffle(rng, arr).slice(0, Math.min(n, arr.length));
+const round2 = v => Math.round(v * 100) / 100;
+
+/* ============================================================================
+   3. CHAPTER STUDY UNITS (9 ANCIENT UNITS + 8 MEDIEVAL CHAPTERS)
+   ============================================================================ */
+const STUDY_UNITS = [
+  // R. S. Sharma — Ancient India (Ch. 1–27 grouped into 9 units)
+  { key: 'RS-U1', book: 'ancient', label: 'Ch. 1–3', title: 'Sources, Epigraphy & Geographical Setting', target: 6 },
+  { key: 'RS-U2', book: 'ancient', label: 'Ch. 4–5', title: 'Stone Age & Chalcolithic Cultures', target: 6 },
+  { key: 'RS-U3', book: 'ancient', label: 'Ch. 6', title: 'The Harappan Civilization', target: 6 },
+  { key: 'RS-U4', book: 'ancient', label: 'Ch. 7–8', title: 'Rig Vedic & Later Vedic Phase (PGW)', target: 6 },
+  { key: 'RS-U5', book: 'ancient', label: 'Ch. 9–12', title: 'Jainism, Buddhism, Magadha & NBPW', target: 8 },
+  { key: 'RS-U6', book: 'ancient', label: 'Ch. 13–14', title: 'The Age & Significance of the Mauryas', target: 8 },
+  { key: 'RS-U7', book: 'ancient', label: 'Ch. 15–18', title: 'Central Asian Contacts, Satavahanas & Sangam', target: 8 },
+  { key: 'RS-U8', book: 'ancient', label: 'Ch. 19–22', title: 'Gupta Empire, Eastern India & Harsha', target: 8 },
+  { key: 'RS-U9', book: 'ancient', label: 'Ch. 23–27', title: 'Peninsula States, Transformation & Legacy', target: 6 },
+  // Satish Chandra — Medieval India Part II (Ch. XII–XIX)
+  { key: 'SC-12', book: 'medieval', label: 'Ch. XII', title: 'Mughals & Afghans: Babur, Humayun & Sher Shah', target: 8 },
+  { key: 'SC-13', book: 'medieval', label: 'Ch. XIII', title: 'Consolidation of Mughal Empire: Age of Akbar', target: 10 },
+  { key: 'SC-14', book: 'medieval', label: 'Ch. XIV', title: 'The Deccan and South India (up to 1656)', target: 6 },
+  { key: 'SC-15', book: 'medieval', label: 'Ch. XV', title: '17th Century: Jahangir, Shah Jahan & Mansabdari', target: 8 },
+  { key: 'SC-16', book: 'medieval', label: 'Ch. XVI', title: 'Economic, Social & Cultural Life under Mughals', target: 8 },
+  { key: 'SC-17', book: 'medieval', label: 'Ch. XVII', title: 'Climax & Disintegration — 1 (Aurangzeb & North)', target: 8 },
+  { key: 'SC-18', book: 'medieval', label: 'Ch. XVIII', title: 'Climax & Disintegration — 2 (Shivaji & Deccan)', target: 8 },
+  { key: 'SC-19', book: 'medieval', label: 'Ch. XIX', title: 'Assessment and Review', target: 4 }
+];
+
+/* ============================================================================
+   4. LAYER A: 52 HANDCRAFTED FLAGSHIP UPSC 2025–2026 STYLE QUESTIONS
+      (26 R. S. SHARMA + 26 SATISH CHANDRA — CITATION ONLY IN EXPLANATION!)
+   ============================================================================ */
+const HANDCRAFTED_QS = [
+  // ================= R. S. SHARMA — ANCIENT INDIA (26 QUESTIONS) =================
+  {
+    id: 'HC-RS-01', book: 'ancient', unit: 'RS-U1',
+    stem: 'Consider the following statements regarding archaeological methods and early Indian sources:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'Vertical excavations provide a good chronological sequence of material culture, whereas horizontal diggings are rare due to high cost.' },
+      { label: 'II', text: 'Pollen-analysis of plant residues suggests that agriculture was practised in Rajasthan and Kashmir as early as 6000 B.C.' },
+      { label: 'III', text: 'The oldest surviving manuscripts in India are older than the Harappan seals and were written on paper.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 0,
+    explanation: 'Vertical excavations reveal chronological layers and pollen-analysis dates early agriculture in Rajasthan and Kashmir to ~6000 B.C. Statement III is incorrect because the oldest surviving manuscripts are not older than the 4th century A.D. (found in Central Asia), and paper came to India only in the 14th century.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 2'
+  },
+  {
+    id: 'HC-RS-02', book: 'ancient', unit: 'RS-U1',
+    stem: 'Consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'Statement-I', text: 'Unlike Egypt, Crete, and Mesopotamia, India did not experience a proper Bronze Age in which tools were predominantly made of bronze.' },
+      { label: 'Statement-II', text: 'Tin was scarce in ancient India, and Harappan bronze tools were relatively few and contained a smaller percentage of tin.' }
+    ],
+    options: [
+      'Both Statement-I and Statement-II are correct and Statement-II explains Statement-I',
+      'Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I',
+      'Statement-I is correct, but Statement-II is incorrect',
+      'Statement-I is incorrect, but Statement-II is correct'
+    ],
+    correctIndex: 0,
+    explanation: 'Bronze requires alloying copper with tin. Because tin was scarce in ancient India (sourced mainly from Afghanistan and limitedly from Rajasthan and Hazaribagh), Harappan bronze tools had a lower tin percentage and stone tools remained widespread.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 3'
+  },
+  {
+    id: 'HC-RS-03', book: 'ancient', unit: 'RS-U1',
+    stem: 'Consider the following pairs of ancient Indian mineral resources and their historical regions:',
+    renderType: 'pairs',
+    cols: ['Mineral Resource', 'Historical Region / Use'],
+    rows: [
+      { k: 'I. Silver mines', v: 'Kharagpur hills (Monghyr, Bihar) — earliest punch-marked coins' },
+      { k: 'II. Lead deposits', v: 'Andhra — large-scale Satavahana lead coinage' },
+      { k: 'III. Copper belt', v: 'Khetri (Rajasthan) & Singhbhum (Chotanagpur)' },
+      { k: 'IV. Goldfields', v: 'Kolar (Karnataka) — earliest capital of the Gangas' }
+    ],
+    options: ['Only one', 'Only two', 'Only three', 'All four'],
+    correctIndex: 3,
+    explanation: 'All four pairs are accurate: silver from Kharagpur hills (Monghyr) enabled early Bihar punch-marked coins; Andhra lead fuelled Satavahana coinage; Khetri and Singhbhum supplied copper; Kolar was the earliest capital of the Gangas.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 3'
+  },
+  {
+    id: 'HC-RS-04', book: 'ancient', unit: 'RS-U2',
+    stem: 'With reference to the Neolithic Age in India, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'In the Belan Valley on the northern spurs of the Vindhyas, all three phases of the Palaeolithic followed by Mesolithic and Neolithic have been found in sequence.' },
+      { label: 'II', text: 'Burzahom in Kashmir is notable for pit dwellings and the burial of domestic dogs with their masters.' },
+      { label: 'III', text: 'Chirand, located 40 km west of Patna at the confluence of four rivers, is the only other major Indian site besides Burzahom to yield considerable bone implements.' }
+    ],
+    options: ['I only', 'I and II only', 'II and III only', 'I, II and III'],
+    correctIndex: 3,
+    explanation: 'All three statements are accurate. Chirand lies where the Ganga, Son, Gandak, and Ghaghra meet, and its bone tools belong to a late Neolithic/Stone-Copper setup.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 4'
+  },
+  {
+    id: 'HC-RS-05', book: 'ancient', unit: 'RS-U2',
+    stem: 'With reference to the Chalcolithic (Stone-Copper) cultures in India, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'At Ahar in the Banas valley, stone axes and blades are completely absent while copper axes are numerous.' },
+      { label: 'II', text: 'In Maharashtra, Chalcolithic people buried their dead in urns under house floors in the north-to-south position, unlike south India\'s east-west orientation.' },
+      { label: 'III', text: 'Chalcolithic communities in western Maharashtra showed very low infant mortality due to their food-producing economy.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 0,
+    explanation: 'Statements I and II are correct. Statement III is incorrect: the burial of a very large number of children in western Maharashtra proves that infant mortality was very high, a major limitation of Chalcolithic cultures.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 5'
+  },
+  {
+    id: 'HC-RS-06', book: 'ancient', unit: 'RS-U2',
+    stem: 'Which Chalcolithic site on the bank of the Narmada has yielded the widest variety of foodgrains—including wheat, rice, bajra, lentil, black gram, green gram, ber, and linseed?',
+    renderType: 'direct',
+    options: ['Inamgaon', 'Navdatoli', 'Kayatha', 'Gilund'],
+    correctIndex: 1,
+    explanation: 'Navdatoli on the Narmada yielded almost all major cereals and pulses; R. S. Sharma notes that at no other place in India have so many cereals been discovered in excavation.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 5'
+  },
+  {
+    id: 'HC-RS-07', book: 'ancient', unit: 'RS-U3',
+    stem: 'With reference to the Harappan Civilization, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'Harappa featured two rows of six granaries with circular brick threshing platforms to their south.' },
+      { label: 'II', text: 'Harappan weights followed a system of 16 or its multiples (16, 64, 160, 320, 640).' },
+      { label: 'III', text: 'The Harappans relied primarily on channel and canal irrigation to cultivate wheat and barley.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 0,
+    explanation: 'Statements I and II are correct. Statement III is incorrect: while gabarbands (dams) existed in Baluchistan and Afghanistan, channel or canal irrigation seems to have been absent in the Indus plains; farming relied on annual river inundation.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 6'
+  },
+  {
+    id: 'HC-RS-08', book: 'ancient', unit: 'RS-U3',
+    stem: 'On the famous Pasupati Mahadeva seal from Mohenjo-daro, which group of animals surrounds the three-headed horned yogi?',
+    renderType: 'direct',
+    options: [
+      'Elephant, tiger, rhinoceros, buffalo below throne, and two deer at his feet',
+      'Lion, horse, bull, elephant, and two serpents at his feet',
+      'Unicorn, humped bull, camel, tiger, and two peacocks',
+      'Horse, cow, tiger, rhinoceros, and two deer at his feet'
+    ],
+    correctIndex: 0,
+    explanation: 'The seated yogi is surrounded by an elephant, a tiger, and a rhinoceros, has a buffalo below his throne, and two deer appear at his feet. Neither lion nor horse appears on this seal.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 6'
+  },
+  {
+    id: 'HC-RS-09', book: 'ancient', unit: 'RS-U4',
+    stem: 'With reference to the Rig Vedic period (c. 1500–1000 B.C.), consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'The term "jana" (tribe) occurs about 275 times in the Rig Veda, whereas "janapada" (territory) is not used even once.' },
+      { label: 'II', text: 'Women were permitted to attend the tribal assemblies of sabha and vidatha.' },
+      { label: 'III', text: 'Land was the most frequently gifted form of private property given to priests as dakshina.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 0,
+    explanation: 'Statements I and II are correct. Statement III is incorrect: Rig Vedic gifts to priests were stated in cows and women slaves, never in terms of land measurement.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 7'
+  },
+  {
+    id: 'HC-RS-10', book: 'ancient', unit: 'RS-U4',
+    stem: 'With reference to the Later Vedic Phase (c. 1000–600 B.C.), consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'The tribal assembly vidatha completely disappeared, and women were no longer permitted to sit on the sabha.' },
+      { label: 'II', text: 'The rathakara (chariot-maker) enjoyed a high status and was entitled to the upanayana (sacred thread) ceremony.' },
+      { label: 'III', text: 'All four asramas, including sanyasa (complete retirement), were rigidly established in Later Vedic texts.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 0,
+    explanation: 'Statements I and II are correct. Statement III is incorrect: only three asramas are mentioned in Later Vedic texts; the fourth stage (sanyasa) had not yet been well established.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 8'
+  },
+  {
+    id: 'HC-RS-11', book: 'ancient', unit: 'RS-U5',
+    stem: 'Consider the following statements regarding the rise of Buddhism and Jainism in the 6th century B.C.:',
+    renderType: 'statements',
+    items: [
+      { label: 'Statement-I', text: 'The vaisyas (merchants and setthis) extended generous material support to both Gautama Buddha and Vardhamana Mahavira.' },
+      { label: 'Statement-II', text: 'Brahmanical Dharmasutras decried lending money on interest, lowering the social esteem of trading communities.' },
+      { label: 'Statement-III', text: 'The gospel of non-violence promoted peace between kingdoms and protected cattle wealth needed for iron-ploughshare agriculture.' }
+    ],
+    options: [
+      'Both Statement-II and Statement-III are correct and both explain Statement-I',
+      'Both Statement-II and Statement-III are correct, but only one explains Statement-I',
+      'Only one of Statement-II and Statement-III is correct and explains Statement-I',
+      'Neither Statement-II nor Statement-III is correct'
+    ],
+    correctIndex: 0,
+    explanation: 'Both Statement-II and Statement-III are correct and directly explain why merchants and setthis supported Buddhism and Jainism, alongside the fact that early heterodox sects did not attach importance to birth-based varna.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 9'
+  },
+  {
+    id: 'HC-RS-12', book: 'ancient', unit: 'RS-U5',
+    stem: 'With reference to early Buddhist Sangha rules and texts, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'The earliest Buddhist text Suttanipata declares cattle to be givers of food, beauty, and happiness (annada, vannada, sukhada).' },
+      { label: 'II', text: 'Debtors and slaves were freely admitted into the Buddhist Sangha to liberate them from moneylenders and masters.' },
+      { label: 'III', text: 'Unlike Buddhism, Jainism did not condemn the varna system and attributed birth in a high or low varna to sins or virtues of previous births.' }
+    ],
+    options: ['I and II only', 'I and III only', 'II and III only', 'I, II and III'],
+    correctIndex: 1,
+    explanation: 'Statements I and III are correct. Statement II is incorrect: debtors and slaves were NOT permitted to join the Buddhist Sangha, which ideologically protected moneylenders and slave-owners.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 9'
+  },
+  {
+    id: 'HC-RS-13', book: 'ancient', unit: 'RS-U5',
+    stem: 'Consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'Statement-I', text: 'Pataliputra functioned as a true water-fort (jaladurga) that was extremely difficult to capture in pre-industrial times.' },
+      { label: 'Statement-II', text: 'It was surrounded on almost all sides by the Ganga, Gandak, Son, and Punpun rivers, commanding riverine communications in all four directions.' }
+    ],
+    options: [
+      'Both Statement-I and Statement-II are correct and Statement-II explains Statement-I',
+      'Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I',
+      'Statement-I is correct, but Statement-II is incorrect',
+      'Statement-I is incorrect, but Statement-II is correct'
+    ],
+    correctIndex: 0,
+    explanation: 'Both statements are correct and Statement-II explains Statement-I. Udayin built the fort at the confluence of the Ganga and Son at Patna, giving Magadha immense strategic advantage.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 10'
+  },
+  {
+    id: 'HC-RS-14', book: 'ancient', unit: 'RS-U5',
+    stem: 'With reference to the Iranian (Achaemenian) contact with north-west India, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'Darius annexed Punjab west of the Indus and Sindh in 516 B.C., forming the twentieth satrapy of Iran.' },
+      { label: 'II', text: 'Iranian scribes introduced the Kharosthi script (written right to left) and influenced the Mauryan term "lipi" from Iranian "dipi".' },
+      { label: 'III', text: 'Indian punch-marked coins originated directly as an imitation of Achaemenian gold darics.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 0,
+    explanation: 'Statements I and II are correct. Statement III is incorrect: R. S. Sharma explicitly states it is wrong to think punch-marked coins originated from Iranian contact.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 11'
+  },
+  {
+    id: 'HC-RS-15', book: 'ancient', unit: 'RS-U5',
+    stem: 'In the age of the Buddha (NBPW phase), the terms "balisadhakas" and "saulkika" referred respectively to:',
+    renderType: 'direct',
+    options: [
+      'Officers collecting compulsory peasant tax (bali) and officers collecting customs/tolls from traders',
+      'Village headmen in craft villages and treasurers of republican assemblies',
+      'Royal judges administering civil law and spies reporting to the king',
+      'Guild headmen of artisans and caravan leaders'
+    ],
+    correctIndex: 0,
+    explanation: 'Bali became a compulsory peasant payment collected by balisadhakas, while customs tolls on commodities sold by traders were collected by saulkika or sulkadhyaksha.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 12'
+  },
+  {
+    id: 'HC-RS-16', book: 'ancient', unit: 'RS-U6',
+    stem: 'With reference to Ashoka\'s Dhamma and inscriptions, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'The Rummindei Pillar Inscription records that Ashoka exempted Lumbini village from bali (tribute) and reduced bhaga (royal share) to one-eighth.' },
+      { label: 'II', text: 'Ashoka\'s Dhamma taught people that good conduct would lead them to attain nirvana, the ultimate Buddhist goal.' },
+      { label: 'III', text: 'Ashoka retained Kalinga after its conquest and did not disband the Mauryan standing army.' }
+    ],
+    options: ['I and II only', 'I and III only', 'II and III only', 'I, II and III'],
+    correctIndex: 1,
+    explanation: 'Statements I and III are correct. Statement II is incorrect: Ashoka held that good behaviour would lead people to attain heaven (svarga), and never said it would attain nirvana.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 13'
+  },
+  {
+    id: 'HC-RS-17', book: 'ancient', unit: 'RS-U6',
+    stem: 'With reference to Mauryan administration and material culture, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'The samaharta was the highest officer in charge of assessment, whereas the sannidhata was the chief custodian of the state treasury and store-house.' },
+      { label: 'II', text: 'For the first time in ancient India, slaves were employed in agricultural operations on state farms on a large scale during the Maurya period.' },
+      { label: 'III', text: 'Ringwells first appeared under the Mauryas in the Gangetic basin and allowed settlements to be founded away from river banks.' }
+    ],
+    options: ['I only', 'I and II only', 'II and III only', 'I, II and III'],
+    correctIndex: 3,
+    explanation: 'All three statements are accurate. Ringwells supplied domestic water and also served as soakage-pits in congested settlements.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 14'
+  },
+  {
+    id: 'HC-RS-18', book: 'ancient', unit: 'RS-U7',
+    stem: 'With reference to Central Asian contacts in post-Maurya India (c. 200 B.C.–A.D. 300), consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'The Indo-Greeks were the first rulers in India to issue coins definitely attributable to specific kings, and the first to issue gold coins.' },
+      { label: 'II', text: 'The Greeks introduced the practice of military governorship through officers called strategos.' },
+      { label: 'III', text: 'The Sakas and Kushans introduced the satrap system, hereditary dual rule, trousers, heavy long coats, and boots.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 3,
+    explanation: 'All three statements are correct. Additionally, the Sanskrit theatre curtain "yavanika" and astrology term "horasastra" reflect Greek contact.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 15'
+  },
+  {
+    id: 'HC-RS-19', book: 'ancient', unit: 'RS-U7',
+    stem: 'With reference to the Satavahanas in the Deccan, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'Although Satavahana kings bore matrilineal names such as Gautamiputra and Vasisthiputra, succession to the throne was patriarchal.' },
+      { label: 'II', text: 'The Satavahanas started the practice of granting tax-free villages to brahmanas and Buddhist monks, free from entry by royal police and soldiers.' },
+      { label: 'III', text: 'Rural administration was placed in the hands of a gaulmika, who headed a military regiment of chariots, elephants, horses, and foot-soldiers.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 3,
+    explanation: 'All three statements are accurate. Note also that Satavahanas issued mostly lead and potin coins rather than gold coins.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 16'
+  },
+  {
+    id: 'HC-RS-20', book: 'ancient', unit: 'RS-U7',
+    stem: 'Consider the following pairs from the Sangam Age in the Deep South:',
+    renderType: 'pairs',
+    cols: ['Sangam Term', 'Meaning / Role'],
+    rows: [
+      { k: 'I. Enadi', v: 'Title conferred on captains of the army at a formal ceremony' },
+      { k: 'II. Arasar', v: 'The ruling caste' },
+      { k: 'III. Vellalas', v: 'Rich peasants holding bulk of the land and civil/military offices' },
+      { k: 'IV. Kadaisiyar', v: 'Women of the lowest class carrying on agricultural operations' }
+    ],
+    options: ['Only one', 'Only two', 'Only three', 'All four'],
+    correctIndex: 3,
+    explanation: 'All four pairs are accurately matched. Pulaiyans were low-class artisans who made rope charpaiys and animal-skin mats.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 17'
+  },
+  {
+    id: 'HC-RS-21', book: 'ancient', unit: 'RS-U7',
+    stem: 'With reference to crafts and trade in the Post-Maurya Age (c. 200 B.C.–A.D. 200), consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'Mathura was a major centre for the manufacture of a special type of cloth called sataka.' },
+      { label: 'II', text: 'Brick-built dyeing vats of the 1st–3rd centuries A.D. have been unearthed at Uraiyur and Arikamedu in Tamil Nadu.' },
+      { label: 'III', text: 'Indo-Roman trade was carried on primarily in bulky articles of daily common use rather than luxury goods.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 0,
+    explanation: 'Statements I and II are correct. Statement III is incorrect: Indo-Roman trade was a brisk commerce in luxury goods (pepper/yavanapriya, muslin, pearls, ivory, steel cutlery), NOT articles of daily use.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 18'
+  },
+  {
+    id: 'HC-RS-22', book: 'ancient', unit: 'RS-U8',
+    stem: 'Consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'Statement-I', text: 'Chandragupta II exercised indirect control over the Vakataka kingdom in central India, which greatly aided his conquest of western Malwa and Gujarat.' },
+      { label: 'Statement-II', text: 'He married his daughter Prabhavati to a Vakataka prince, and after the prince\'s death she ruled virtually as regent with help from a Gupta official.' }
+    ],
+    options: [
+      'Both Statement-I and Statement-II are correct and Statement-II explains Statement-I',
+      'Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I',
+      'Statement-I is correct, but Statement-II is incorrect',
+      'Statement-I is incorrect, but Statement-II is correct'
+    ],
+    correctIndex: 0,
+    explanation: 'Both statements are correct and Statement-II explains Statement-I. Following his western conquest, Ujjain became Chandragupta II\'s second capital.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 19'
+  },
+  {
+    id: 'HC-RS-23', book: 'ancient', unit: 'RS-U8',
+    stem: 'With reference to administration and society in the Gupta Age, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'For the first time in ancient India, civil and criminal law were clearly defined and demarcated during the Gupta period.' },
+      { label: 'II', text: 'In Gupta Sanskrit plays, characters of higher and lower classes spoke different languages, with women and sudras speaking Prakrit.' },
+      { label: 'III', text: 'The Gupta bureaucracy was far more elaborate and centralized than that of the Mauryas.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 0,
+    explanation: 'Statements I and II are correct. Statement III is incorrect: Gupta bureaucracy was NOT as elaborate as the Mauryas because much administration was handled by feudatories, guilds, and religious beneficiaries.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 20'
+  },
+  {
+    id: 'HC-RS-24', book: 'ancient', unit: 'RS-U8',
+    stem: 'In early medieval Bengal (5th–7th centuries A.D.), what was the specific function of the officer called "agraharika"?',
+    renderType: 'direct',
+    options: [
+      'Looking after the growing number of land endowments (agraharas) granted to brahmanas and Buddhists',
+      'Commanding the naval flotilla of the Samatata rulers',
+      'Assessing customs tolls at the port of Tamralipti',
+      'Leading military expeditions to punish frontier tribes in Dandabhukti'
+    ],
+    correctIndex: 0,
+    explanation: 'The number of religious land endowments in Bengal increased so much in the 5th–6th centuries that an officer called agraharika had to be appointed specifically to look after them.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 21'
+  },
+  {
+    id: 'HC-RS-25', book: 'ancient', unit: 'RS-U8',
+    stem: 'Consider the following statements regarding the shift of political power from Pataliputra to Kanauj under Harshavardhana:',
+    renderType: 'statements',
+    items: [
+      { label: 'Statement-I', text: 'The rise of Kanauj as the political centre under Harsha typifies the advent of the feudal age in north India, whereas Pataliputra represented the pre-feudal order.' },
+      { label: 'Statement-II', text: 'As trade and money declined and officers began to be paid through land grants, power shifted from river-trade hubs like Pataliputra to easily fortifiable elevated centres like Kanauj.' }
+    ],
+    options: [
+      'Both Statement-I and Statement-II are correct and Statement-II explains Statement-I',
+      'Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I',
+      'Statement-I is correct, but Statement-II is incorrect',
+      'Statement-I is incorrect, but Statement-II is correct'
+    ],
+    correctIndex: 0,
+    explanation: 'Both statements are correct and Statement-II directly explains Statement-I. Hsuan Tsang also recorded that Harsha\'s revenues were divided into four parts and officers were endowed with land.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 22'
+  },
+  {
+    id: 'HC-RS-26', book: 'ancient', unit: 'RS-U9',
+    stem: 'With reference to the transformation of the ancient phase (c. 300–750 A.D.), consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'The Kali crisis described in the Puranas reflects social tensions where vaisyas and sudras refused to pay taxes and perform labour.' },
+      { label: 'II', text: 'Widespread land grants to brahmanas in backward and tribal areas helped expand agriculture and integrate tribal communities into the caste system.' },
+      { label: 'III', text: 'Tantricism admitted both women and sudras into its ranks and laid great stress on the use of magic rituals.' }
+    ],
+    options: ['I only', 'I and II only', 'II and III only', 'I, II and III'],
+    correctIndex: 3,
+    explanation: 'All three statements are key arguments of R. S. Sharma\'s analysis of the transition from ancient to early medieval India.',
+    cite: 'R. S. Sharma — Ancient India, Ch. 25'
+  },
+
+  // ================= SATISH CHANDRA — MEDIEVAL INDIA PART II (26 QUESTIONS) =================
+  {
+    id: 'HC-SC-01', book: 'medieval', unit: 'SC-12',
+    stem: 'With reference to Babur\'s conquest of North India, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'At the Battle of Panipat (1526), Babur used the Ottoman (Rumi) device of lashing carts together with breastworks for gunners, assisted by Ustad Ali and Mustafa.' },
+      { label: 'II', text: 'Babur states that he used gunpowder for the first time in India during his attack on the fortress of Bhira (1518–19).' },
+      { label: 'III', text: 'At the Battle of Khanwa (1527), Rana Sanga was supported exclusively by Rajput chiefs, with no Afghan or Muslim allies.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 0,
+    explanation: 'Statements I and II are correct. Statement III is incorrect: Mahmud Lodi (brother of Ibrahim Lodi) with 10,000 Afghan cavalry and Hasan Khan Mewati fought alongside Rana Sanga at Khanwa.',
+    cite: 'Satish Chandra — Medieval India, Ch. XII'
+  },
+  {
+    id: 'HC-SC-02', book: 'medieval', unit: 'SC-12',
+    stem: 'With reference to Sher Shah Sur\'s trade and administrative reforms, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'Goods paid customs duty only at two entry points—Sikrigali (Bengal-Bihar border) and the Indus—and a second time at the point of sale.' },
+      { label: 'II', text: 'He built 1,700 sarais at every two kos under a shahna, which also functioned as dak-chowkis and grew into market-towns (qasbas).' },
+      { label: 'III', text: 'He abolished local village headmen\'s (muqaddams) responsibility for road robberies and transferred policing solely to provincial governors.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 0,
+    explanation: 'Statements I and II are correct. Statement III is incorrect: Sher Shah made local muqaddams and zamindars strictly liable for any theft or murder committed on roads in their jurisdiction.',
+    cite: 'Satish Chandra — Medieval India, Ch. XII'
+  },
+  {
+    id: 'HC-SC-03', book: 'medieval', unit: 'SC-12',
+    stem: 'Which Sur ruler took the major judicial step of codifying the laws so that the state did not have to depend on a special set of jurists to interpret Islamic law?',
+    renderType: 'direct',
+    options: ['Sher Shah Sur', 'Islam Shah Sur', 'Adil Shah Sur', 'Sikandar Sur'],
+    correctIndex: 1,
+    explanation: 'Sher Shah\'s second son and successor, Islam Shah (1545–53), codified the laws and also tried to curb nobles\' privileges and pay cash salaries to soldiers.',
+    cite: 'Satish Chandra — Medieval India, Ch. XII'
+  },
+  {
+    id: 'HC-SC-04', book: 'medieval', unit: 'SC-13',
+    stem: 'With reference to Akbar\'s land revenue administration, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'In 1573, Akbar appointed officials called karoris across north India to collect a crore of dams (Rs 2,50,000) and verify figures supplied by qanungos.' },
+      { label: 'II', text: 'The dahsala system (1580) was a permanent ten-year revenue settlement that the state could not modify.' },
+      { label: 'III', text: 'Lands left fallow for two to three years were called chachar, and longer than that banjar, assessed at concessional rates rising gradually to full polaj rates.' }
+    ],
+    options: ['I and II only', 'I and III only', 'II and III only', 'I, II and III'],
+    correctIndex: 1,
+    explanation: 'Statements I and III are correct. Statement II is incorrect: the dahsala was NOT a ten-year settlement nor a permanent one; it averaged the past 10 years\' produce and prices, and the state retained the right to modify it.',
+    cite: 'Satish Chandra — Medieval India, Ch. XIII'
+  },
+  {
+    id: 'HC-SC-05', book: 'medieval', unit: 'SC-13',
+    stem: 'Consider the following pairs of central officers under Akbar\'s reorganized government:',
+    renderType: 'pairs',
+    cols: ['Officer', 'Primary Responsibility'],
+    rows: [
+      { k: 'I. Diwan-i-Ala', v: 'Head of revenue department controlling khalisa, jagir & inam lands' },
+      { k: 'II. Mir Bakhshi', v: 'Head of military department, nobility & intelligence (barids/waqia-navis)' },
+      { k: 'III. Mir Saman', v: 'In charge of imperial household, harem supplies & royal karkhanas' },
+      { k: 'IV. Wakil', v: 'Retained as a largely decorative post stripped of all-powerful authority' }
+    ],
+    options: ['Only one', 'Only two', 'Only three', 'All four'],
+    correctIndex: 3,
+    explanation: 'All four pairs are accurately matched. Akbar created a system of checks and balances so the Diwan and Mir Bakhshi checked each other.',
+    cite: 'Satish Chandra — Medieval India, Ch. XIII'
+  },
+  {
+    id: 'HC-SC-06', book: 'medieval', unit: 'SC-13',
+    stem: 'With reference to Akbar\'s religious policy and the Mahzar of 1579, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'The Mahzar asserted that when mujtahids held conflicting views on interpreting the Quran, Akbar could choose the interpretation most beneficial to the nation.' },
+      { label: 'II', text: 'Akbar\'s Tauhid-i-Ilahi was a Sufi-style order with no sacred scriptures, no priestly class, and no place of worship.' },
+      { label: 'III', text: 'Akbar made membership in Tauhid-i-Ilahi mandatory for all premier Rajput and Muslim mansabdars.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 0,
+    explanation: 'Statements I and II are correct. Statement III is incorrect: Akbar never used force or money to make disciples; all major Hindu nobles except Birbal declined to join.',
+    cite: 'Satish Chandra — Medieval India, Ch. XIII'
+  },
+  {
+    id: 'HC-SC-07', book: 'medieval', unit: 'SC-13',
+    stem: 'Consider the following statements regarding Akbar\'s inam (madad-i-maash) land grants:',
+    renderType: 'statements',
+    items: [
+      { label: 'Statement-I', text: 'Akbar\'s policy of granting inam lands helped in the extension of cultivation across the Mughal empire.' },
+      { label: 'Statement-II', text: 'Akbar made it a rule that half of every inam grant should consist of cultivable wasteland.' }
+    ],
+    options: [
+      'Both Statement-I and Statement-II are correct and Statement-II explains Statement-I',
+      'Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I',
+      'Statement-I is correct, but Statement-II is incorrect',
+      'Statement-I is incorrect, but Statement-II is correct'
+    ],
+    correctIndex: 0,
+    explanation: 'Both statements are correct and Statement-II explains Statement-I. Akbar also granted inam lands irrespective of religion, including to Hindu maths.',
+    cite: 'Satish Chandra — Medieval India, Ch. XIII'
+  },
+  {
+    id: 'HC-SC-08', book: 'medieval', unit: 'SC-13',
+    stem: 'With reference to Akbar\'s Rajput policy, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'Akbar did not insist on matrimonial alliances as a precondition for submission, as seen with the Hadas of Ranthambhor, Sirohi, and Banswara.' },
+      { label: 'II', text: 'At the Battle of Haldighati (1576), Rana Pratap\'s vanguard was led by Hakim Khan Sur with an Afghan contingent.' },
+      { label: 'III', text: 'In honour of the Rajput defenders Jaimal and Patta at Chittor (1568), Akbar erected two stone statues of them outside the chief gate of Agra Fort.' }
+    ],
+    options: ['I only', 'I and II only', 'II and III only', 'I, II and III'],
+    correctIndex: 3,
+    explanation: 'All three statements are accurate. Haldighati was not a Hindu-Muslim conflict, as Afghans fought for Rana Pratap and Rajputs (Man Singh) led the Mughal army.',
+    cite: 'Satish Chandra — Medieval India, Ch. XIII'
+  },
+  {
+    id: 'HC-SC-09', book: 'medieval', unit: 'SC-14',
+    stem: 'With reference to the Deccan states in the 16th–17th centuries, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'Ibrahim Adil Shah of Bijapur (acc. 1555) introduced Marathi in revenue accounts at all levels and employed 30,000 Maratha bargis.' },
+      { label: 'II', text: 'Ibrahim Adil Shah II (1580–1627), titled "Abla Baba" and "Jagat Guru", composed Kitab-i-Nauras and gave grants to Pandharpur.' },
+      { label: 'III', text: 'Malik Ambar introduced the ijara (revenue-farming) system in Ahmadnagar and abolished Todar Mal\'s zabti system.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 0,
+    explanation: 'Statements I and II are correct. Statement III is incorrect (reversed): Malik Ambar ABOLISHED the ruinous ijara (contract) system and ADOPTED Todar Mal\'s zabti system.',
+    cite: 'Satish Chandra — Medieval India, Ch. XIV'
+  },
+  {
+    id: 'HC-SC-10', book: 'medieval', unit: 'SC-14',
+    stem: 'Who among the following Deccani rulers founded the city of Hyderabad, completed the Char Minar (1591–92), and pioneered a secular note in Dakhini Urdu poetry?',
+    renderType: 'direct',
+    options: ['Ibrahim Adil Shah II', 'Sultan Muhammad Quli Qutb Shah', 'Ali Adil Shah', 'Murtaza Nizam Shah II'],
+    correctIndex: 1,
+    explanation: 'Sultan Muhammad Quli Qutb Shah of Golconda (Akbar\'s contemporary) founded Hyderabad, built the Char Minar, and wrote poetry in Dakhini Urdu, Persian, and Telugu.',
+    cite: 'Satish Chandra — Medieval India, Ch. XIV'
+  },
+  {
+    id: 'HC-SC-11', book: 'medieval', unit: 'SC-14',
+    stem: 'With reference to Shah Jahan\'s 1636 treaties with Bijapur and Golconda, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'Bijapur recognised Mughal suzerainty and received Ahmadnagar territory worth 20 lakh huns annually in return for helping subdue Shahji.' },
+      { label: 'II', text: 'Golconda agreed to include Shah Jahan\'s name in the khutba, exclude the Iranian emperor\'s name, and pay 2 lakh huns annually to the Mughals.' },
+      { label: 'III', text: 'Both Bijapur and Golconda were permanently barred from expanding into Karnataka south of the Krishna.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 0,
+    explanation: 'Statements I and II are correct. Statement III is incorrect: peace with the Mughals enabled Bijapur (2/3 share) and Golconda (1/3 share) to overrun Karnataka from the Krishna to Tanjore and beyond.',
+    cite: 'Satish Chandra — Medieval India, Ch. XIV'
+  },
+  {
+    id: 'HC-SC-12', book: 'medieval', unit: 'SC-15',
+    stem: 'With reference to Mughal foreign policy in Central and West Asia, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'Akbar rejected Abdullah Khan Uzbek\'s proposal for a Sunni tripartite alliance with the Ottomans to partition Shiite Iran.' },
+      { label: 'II', text: 'Akbar\'s 1595 acquisition of Qandhar completed a scientific defensible frontier along the Hindukush and Kabul-Ghazni-Qandhar line.' },
+      { label: 'III', text: 'Shah Jahan\'s 1646–47 Balkh campaign aimed to conquer Samarqand and permanently fix the Mughal frontier on the Amu Darya (Oxus).' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 0,
+    explanation: 'Statements I and II are correct. Statement III is incorrect: Shah Jahan was NOT trying to fix the frontier on the undefensible Amu Darya or conquer Samarqand, but to install a friendly ruler in Balkh/Badakhshan.',
+    cite: 'Satish Chandra — Medieval India, Ch. XV'
+  },
+  {
+    id: 'HC-SC-13', book: 'medieval', unit: 'SC-15',
+    stem: 'With reference to the evolution of the Mughal Mansabdari system in the 17th century, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'Jahangir introduced the du-aspah sih-aspah system, requiring selected nobles to maintain double the quota of troopers without raising their zat rank.' },
+      { label: 'II', text: 'Under Shah Jahan, the month-scale (10, 8, 6, or 5 months) and the one-third/one-fourth rule reduced the actual number of troopers and remounts a noble had to maintain.' },
+      { label: 'III', text: 'The revenue register indicating assessed income of jagirs in dams (40 dams = 1 rupee) was called jama-dami.' }
+    ],
+    options: ['I only', 'I and II only', 'II and III only', 'I, II and III'],
+    correctIndex: 3,
+    explanation: 'All three statements are exact administrative developments of the 17th-century Mughal Mansabdari system.',
+    cite: 'Satish Chandra — Medieval India, Ch. XV'
+  },
+  {
+    id: 'HC-SC-14', book: 'medieval', unit: 'SC-15',
+    stem: 'In the Mughal military organization, what were "ahadis" and "walashahis"?',
+    renderType: 'direct',
+    options: [
+      'Gentleman-troopers recruited directly by the emperor and royal bodyguards serving in the palace',
+      'Heavy siege artillerymen and Portuguese naval gunners',
+      'Provincial intelligence reporters and revenue assessors',
+      'Irregular Afghan cavalry and Maratha light auxiliaries'
+    ],
+    correctIndex: 0,
+    explanation: 'Ahadis were gentleman-troopers directly recruited by the emperor with their own muster-master; walashahis were royal bodyguards.',
+    cite: 'Satish Chandra — Medieval India, Ch. XV'
+  },
+  {
+    id: 'HC-SC-15', book: 'medieval', unit: 'SC-16',
+    stem: 'With reference to rural society and nobility under the Mughals, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'Peasant proprietors who owned the land they tilled were called khudkasht, whereas migrant/landless cultivators tilling others\' land were called pahis.' },
+      { label: 'II', text: 'The proportion of Hindus in the Mughal nobility rose from about 16% under Akbar to 24% under Shah Jahan, and reached about 33% during the second half of Aurangzeb\'s reign.' },
+      { label: 'III', text: 'Upon a noble\'s death, Mughal emperors automatically confiscated all his private property without passing any share to his heirs.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 0,
+    explanation: 'Statements I and II are correct. Statement III is incorrect: emperors did not confiscate all property—they adjusted treasury debts owed by the noble before distributing the remainder to surviving sons.',
+    cite: 'Satish Chandra — Medieval India, Ch. XVI'
+  },
+  {
+    id: 'HC-SC-16', book: 'medieval', unit: 'SC-16',
+    stem: 'Consider the following pairs of commercial classes and instruments in 17th-century Mughal India:',
+    renderType: 'pairs',
+    cols: ['Term', 'Role / Function'],
+    rows: [
+      { k: 'I. Seth / Bohra', v: 'Merchants specialising in wholesale trade' },
+      { k: 'II. Beopari / Banik', v: 'Merchants specialising in retail trade' },
+      { k: 'III. Banjaras', v: 'Nomadic carrying-trade community moving grain/salt on oxen' },
+      { k: 'IV. Sarraf & Hundi', v: 'Money-changers & letter of credit often including transit insurance' }
+    ],
+    options: ['Only one', 'Only two', 'Only three', 'All four'],
+    correctIndex: 3,
+    explanation: 'All four pairs are accurately matched from 17th-century Mughal commercial organization.',
+    cite: 'Satish Chandra — Medieval India, Ch. XVI'
+  },
+  {
+    id: 'HC-SC-17', book: 'medieval', unit: 'SC-16',
+    stem: 'Consider the following statements regarding European trade with Mughal India in the 17th century:',
+    renderType: 'statements',
+    items: [
+      { label: 'Statement-I', text: 'Prices in India roughly doubled during the first half of the seventeenth century.' },
+      { label: 'Statement-II', text: 'European companies had few goods in demand in India and were forced to export large quantities of gold and silver bullion to pay for Indian textiles, indigo, and Bihar saltpetre.' },
+      { label: 'Statement-III', text: 'The Mughal state stopped minting silver rupees and shifted entirely to debased copper token currency.' }
+    ],
+    options: [
+      'Both Statement-II and Statement-III are correct and both explain Statement-I',
+      'Both Statement-II and Statement-III are correct, but only one explains Statement-I',
+      'Only one of Statement-II and Statement-III is correct and explains Statement-I',
+      'Neither Statement-II nor Statement-III is correct'
+    ],
+    correctIndex: 2,
+    explanation: 'Statement-II is correct and explains Statement-I (massive bullion inflow drove inflation). Statement-III is incorrect: the Mughals minted silver rupees of high purity throughout.',
+    cite: 'Satish Chandra — Medieval India, Ch. XVI'
+  },
+  {
+    id: 'HC-SC-18', book: 'medieval', unit: 'SC-16',
+    stem: 'With reference to Mughal art, architecture, and music, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'The Buland Darwaza at Fatehpur Sikri introduced the Iranian half-dome portal, while Humayun\'s Tomb featured a double dome.' },
+      { label: 'II', text: 'Under Akbar, Portuguese priests introduced European painting principles such as foreshortening to the Mughal court.' },
+      { label: 'III', text: 'Aurangzeb banned singing at court, yet instrumental music continued, he played the veena, and the largest number of Persian books on classical Indian music were written in his reign.' }
+    ],
+    options: ['I only', 'I and II only', 'II and III only', 'I, II and III'],
+    correctIndex: 3,
+    explanation: 'All three statements are accurate cultural developments of the Mughal period.',
+    cite: 'Satish Chandra — Medieval India, Ch. XVI'
+  },
+  {
+    id: 'HC-SC-19', book: 'medieval', unit: 'SC-16',
+    stem: 'Who among the following orthodox Naqshbandi Sufi thinkers opposed pantheistic mysticism (tauhid) and sama (music), demanded reimposition of jizyah, and was imprisoned by Jahangir for claiming a status beyond the Prophet?',
+    renderType: 'direct',
+    options: ['Shaikh Salim Chishti', 'Shaikh Ahmad Sirhindi', 'Abdul Qadir Badauni', 'Mulla Abdun Nabi'],
+    correctIndex: 1,
+    explanation: 'Shaikh Ahmad Sirhindi (Naqshbandi school) opposed tauhid and sama, demanded jizyah, and was imprisoned by Jahangir until he retracted his claim.',
+    cite: 'Satish Chandra — Medieval India, Ch. XVI'
+  },
+  {
+    id: 'HC-SC-20', book: 'medieval', unit: 'SC-17',
+    stem: 'With reference to Aurangzeb\'s religious and moral regulations, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'Aurangzeb issued secular decrees called zawabit (collected in Zawabit-i-Alamgiri) which in practice often modified the shara to suit Indian conditions.' },
+      { label: 'II', text: 'He appointed muhtasibs in provinces to enforce moral regulations and check weights and measures, while instructing them not to interfere in citizens\' private lives.' },
+      { label: 'III', text: 'When Aurangzeb reimposed jizyah in 1679, it was collected strictly from all Hindus without any exemptions for women, children, the disabled, or government servants.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 0,
+    explanation: 'Statements I and II are correct. Statement III is incorrect: women, children, the disabled, the indigent, and those in government service were explicitly exempted from jizyah.',
+    cite: 'Satish Chandra — Medieval India, Ch. XVII'
+  },
+  {
+    id: 'HC-SC-21', book: 'medieval', unit: 'SC-17',
+    stem: 'Consider the following pairs of regional uprisings during Aurangzeb\'s reign and their primary leaders/centres:',
+    renderType: 'pairs',
+    cols: ['Uprising', 'Leader / Centre'],
+    rows: [
+      { k: 'I. First Jat Uprising (1669)', v: 'Gokla (Mathura region)' },
+      { k: 'II. Satnami Rebellion (1672)', v: 'Peasants & artisans at Narnaul (near Mathura)' },
+      { k: 'III. Afghan Uprising (1672)', v: 'Akmal Khan Afridi & Khushhal Khan Khattak (Khyber)' },
+      { k: 'IV. Marwar Resistance (1679)', v: 'Durgadas Rathor defending Ajit Singh' }
+    ],
+    options: ['Only one', 'Only two', 'Only three', 'All four'],
+    correctIndex: 3,
+    explanation: 'All four pairs are accurately matched from regional movements during Aurangzeb\'s reign.',
+    cite: 'Satish Chandra — Medieval India, Ch. XVII'
+  },
+  {
+    id: 'HC-SC-22', book: 'medieval', unit: 'SC-17',
+    stem: 'With reference to Mughal campaigns in East and North-East India under Aurangzeb, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'Mir Jumla occupied the Ahom capital Garhgaon and forced the Ahom king into the treaty of 1663, though the Ahoms later recovered Gauhati.' },
+      { label: 'II', text: 'Shaista Khan built a flotilla, captured Sondip island, and annexed Chittagong (1666) from Magh (Arakanese) and Firingi pirates.' }
+    ],
+    options: ['I only', 'II only', 'Both I and II', 'Neither I nor II'],
+    correctIndex: 2,
+    explanation: 'Both statements are correct. The destruction of the Arakanese navy at Chittagong opened the seas to free commerce and boosted Bengal\'s foreign trade.',
+    cite: 'Satish Chandra — Medieval India, Ch. XVII'
+  },
+  {
+    id: 'HC-SC-23', book: 'medieval', unit: 'SC-18',
+    stem: 'With reference to Shivaji\'s administration and military organization, consider the following statements:',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'The Ashtapradhan was not a collective council of ministers; each of the eight ministers was directly responsible to the ruler.' },
+      { label: 'II', text: 'Shivaji\'s regular cavalry (paga) was distinct from loose auxiliaries (silahdars) and was supervised by salaried havaldars.' },
+      { label: 'III', text: 'Shivaji completely abolished the zamindari (deshmukhi) system and never awarded any revenue grants (saranjam/mokasa) to his chiefs.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 0,
+    explanation: 'Statements I and II are correct. Statement III is incorrect: Shivaji did not abolish deshmukhi or stop awarding mokasa/saranjam; rather, he strictly supervised mirasdars and destroyed their unauthorized bastions.',
+    cite: 'Satish Chandra — Medieval India, Ch. XVIII'
+  },
+  {
+    id: 'HC-SC-24', book: 'medieval', unit: 'SC-18',
+    stem: 'Under the Treaty of Purandar (1665) negotiated between Shivaji and Raja Jai Singh of Amber, how many of Shivaji\'s 35 forts were surrendered to the Mughals?',
+    renderType: 'direct',
+    options: ['12 forts', '23 forts', '28 forts', '30 forts'],
+    correctIndex: 1,
+    explanation: 'Shivaji surrendered 23 of his 35 forts (yielding 4 lakh huns/yr) and retained 12 forts (1 lakh huns/yr); his minor son Sambhaji received a mansab of 5000.',
+    cite: 'Satish Chandra — Medieval India, Ch. XVIII'
+  },
+  {
+    id: 'HC-SC-25', book: 'medieval', unit: 'SC-18',
+    stem: 'Consider the following statements regarding the Jagirdari Crisis in the late 17th century:',
+    renderType: 'statements',
+    items: [
+      { label: 'Statement-I', text: 'The Mughal administrative system experienced an acute crisis of the jagirdari system under Aurangzeb, intensifying factionalism and peasant exploitation.' },
+      { label: 'Statement-II', text: 'While agricultural and commercial output stagnated, the number of mansabdars expanded more than five-fold from 2,069 (1605) to 11,456 in the second half of Aurangzeb\'s reign, alongside expansion of khalisa lands.' }
+    ],
+    options: [
+      'Both Statement-I and Statement-II are correct and Statement-II explains Statement-I',
+      'Both Statement-I and Statement-II are correct, but Statement-II does not explain Statement-I',
+      'Statement-I is correct, but Statement-II is incorrect',
+      'Statement-I is incorrect, but Statement-II is correct'
+    ],
+    correctIndex: 0,
+    explanation: 'Both statements are correct and Statement-II directly explains the structural jagirdari crisis analysed by Satish Chandra.',
+    cite: 'Satish Chandra — Medieval India, Ch. XVIII'
+  },
+  {
+    id: 'HC-SC-26', book: 'medieval', unit: 'SC-19',
+    stem: 'Which of the following structural factors contributed to India lagging behind Europe in the 17th century?',
+    renderType: 'statements',
+    items: [
+      { label: 'I', text: 'Neglect of naval power and sea-warfare by the Turkish and Mughal ruling classes.' },
+      { label: 'II', text: 'Backwardness in science and technology, exemplified by the absence of the mechanical clock and flint-gun infantry drill.' },
+      { label: 'III', text: 'The very skill and abundance of cheap Indian artisans inhibited efforts to develop and apply machine power to production.' }
+    ],
+    options: ['I and II only', 'II and III only', 'I and III only', 'I, II and III'],
+    correctIndex: 3,
+    explanation: 'All three structural factors are explicitly highlighted in the final review chapter of Satish Chandra.',
+    cite: 'Satish Chandra — Medieval India, Ch. XIX'
+  }
+];
+
+/* ============================================================================
+   5. LAYER B: SAME-DOMAIN PROCEDURAL INFINITY ENGINE (12 TIGHT POOLS)
+      - Every item has { k, v, fact, trap, why } -> ZERO circular explanations!
+      - All items in a generated question come strictly from the SAME pool.
+   ============================================================================ */
+const DOMAIN_POOLS = [
+  // --- 6 R. S. SHARMA POOLS ---
+  {
+    id: 'P-RS-1', book: 'ancient', unit: 'RS-U3', title: 'Harappan Archaeology & Urbanism',
+    cite: 'R. S. Sharma — Ancient India, Ch. 6', col1: 'Site / Feature', col2: 'Archaeological Evidence',
+    items: [
+      { k: 'Mohenjo-daro Great Bath', v: '11.88 x 7.01 m burnt-brick tank for ritual bathing', fact: 'The Great Bath at Mohenjo-daro had a floor of burnt bricks, side rooms for changing clothes, and an adjacent well.', trap: 'The Great Bath at Mohenjo-daro was built entirely of sun-dried mud bricks without any drainage outlet.', why: 'The Great Bath used waterproof burnt bricks with a corner outlet leading to a drain.' },
+      { k: 'Harappa Granaries', v: 'Two rows of six granaries near the river bank', fact: 'To the south of the twelve granary units at Harappa lay circular brick platforms meant for threshing grain.', trap: 'Harappa possessed only a single small granary located outside the city walls with no threshing floors.', why: 'Harappa had two rows of six granaries with circular brick working floors where wheat and barley were found.' },
+      { k: 'Kalibangan', v: 'Pre-Harappan ploughed field furrows & house wells', fact: 'Furrows discovered in the pre-Harappan phase at Kalibangan show fields were ploughed in Rajasthan.', trap: 'Kalibangan shows no evidence of ploughed fields and lacked brick platforms.', why: 'Kalibangan yielded both pre-Harappan ploughed furrows and southern brick platforms.' },
+      { k: 'Meluha & Dilmun', v: 'Mesopotamian trade names for Indus & Bahrain', fact: 'Mesopotamian records from c. 2350 B.C. refer to trade with Meluha via intermediate stations Dilmun and Makan.', trap: 'Mesopotamian records refer to the Indus region as Dilmun and Bahrain as Meluha.', why: 'Meluha was the ancient Mesopotamian name for the Indus region, while Dilmun is identified with Bahrain.' },
+      { k: 'Harappan Script', v: '250–400 pictographs, undeciphered, mostly on seals', fact: 'Unlike Egyptians and Mesopotamians, Harappans did not write long inscriptions; most occur on seals.', trap: 'The Harappan script was alphabetical and borrowed directly from Mesopotamian cuneiform.', why: 'It was an indigenous pictographic script of 250–400 signs bearing no resemblance to West Asian scripts.' }
+    ]
+  },
+  {
+    id: 'P-RS-2', book: 'ancient', unit: 'RS-U4', title: 'Vedic Polity, Economy & Social Terms',
+    cite: 'R. S. Sharma — Ancient India, Ch. 7–8', col1: 'Vedic Term', col2: 'Historical Meaning',
+    items: [
+      { k: 'Gavisthi', v: 'Rig Vedic term for war (search for cows)', fact: 'Because the Rig Vedic economy was predominantly pastoral, war was termed gavisthi (search for cows).', trap: 'Gavisthi was a Later Vedic land tax collected in grain from agriculturalists.', why: 'Gavisthi literally meant search for cows, reflecting the centrality of cattle wealth.' },
+      { k: 'Vrajapati', v: 'Officer with authority over pasture grounds', fact: 'In Rig Vedic times, the vrajapati enjoyed authority over pasture grounds and led kulapas and gramanis to battle.', trap: 'Vrajapati was the chief judicial officer appointed by the samiti to try criminal cases.', why: 'Vrajapati managed pasture lands and eventually merged with the village headman (gramani).' },
+      { k: 'Sangrihitri', v: 'Later Vedic officer who collected taxes & tributes', fact: 'In Later Vedic times, regular taxes and tributes were deposited with an officer called sangrihitri.', trap: 'Sangrihitri was a Rig Vedic priest who composed sacrificial hymns for the rajasuya.', why: 'Sangrihitri functioned as the treasurer/tax-collector in the Later Vedic polity.' },
+      { k: 'Syama Ayas', v: 'Later Vedic term for iron (black metal)', fact: 'Towards the end of the Vedic period, iron spread to eastern UP and Videha and was called syama or krishna ayas.', trap: 'Syama ayas referred to bronze imported from Afghanistan by Rig Vedic pastoralists.', why: 'Syama or krishna ayas specifically denoted iron in Later Vedic texts.' },
+      { k: 'Gotra', v: 'Descent from a common ancestor (exogamy)', fact: 'The institution of gotra appeared in Later Vedic times, literally meaning cow-pen before signifying common ancestry.', trap: 'Gotra endogamy was strictly enforced in Rig Vedic times to keep cattle within the clan.', why: 'Later Vedic society practised gotra exogamy, prohibiting marriage within the same gotra.' }
+    ]
+  },
+  {
+    id: 'P-RS-3', book: 'ancient', unit: 'RS-U5', title: 'Age of Buddha: NBPW, Guilds & Republics',
+    cite: 'R. S. Sharma — Ancient India, Ch. 10–12', col1: 'Term / Feature', col2: 'Significance',
+    items: [
+      { k: 'NBPW Phase', v: 'Glossy tableware marking 2nd urbanization (6th c. B.C.)', fact: 'Northern Black Polished Ware (NBPW) was a glossy fine pottery associated with iron tools and punch-marked coins.', trap: 'NBPW appeared in the Rig Vedic period in Punjab before the use of iron or metallic money.', why: 'NBPW began in the 6th century B.C. in the middle Gangetic basin, marking the second urbanization.' },
+      { k: 'Bhojaka', v: 'Village headman in mixed-caste Pali villages', fact: 'In Pali texts, the most common mixed-caste village was headed by a village headman called bhojaka.', trap: 'Bhojaka was a royal spy who reported on merchants in Varanasi.', why: 'Gramabhojaka/bhojaka assessed taxes and maintained local law and order in villages.' },
+      { k: 'Lichchhavi Republic', v: '7,707 rajas sitting in the Vaisali assembly', fact: 'In the Lichchhavi republic of Vaisali, 7,707 rajas sat in the motehall assembly, and brahmanas were excluded.', trap: 'In the Lichchhavi republic, brahmanas held exclusive voting rights and a single king held all revenue.', why: 'Early republics were kshatriya tribal oligarchies where each raja claimed revenue and kept his own army.' },
+      { k: 'Digha Nikaya', v: 'Buddhist text explaining social-contract origin of kingship', fact: 'The Digha Nikaya explains that people elected a chief to end quarrels over property and women in return for paddy.', trap: 'The Digha Nikaya asserts that kingship was created directly by Indra during the Battle of Ten Kings.', why: 'Digha Nikaya presents an early social-contract theory of the origin of the state.' },
+      { k: 'Paddy Transplantation', v: 'Wet-rice technique boosting middle Ganga surplus', fact: 'Large-scale paddy transplantation began in the age of the Buddha, enormously increasing yields in Bihar and eastern UP.', trap: 'Paddy transplantation was unknown in the Gangetic basin until the Gupta period.', why: 'Pali and Sanskrit texts of the 6th century B.C. confirm wet-paddy transplantation drove urban surplus.' }
+    ]
+  },
+  {
+    id: 'P-RS-4', book: 'ancient', unit: 'RS-U6', title: 'Mauryan Officials, Edicts & Economy',
+    cite: 'R. S. Sharma — Ancient India, Ch. 13–14', col1: 'Mauryan Feature', col2: 'Role / Detail',
+    items: [
+      { k: 'Samaharta', v: 'Highest officer in charge of revenue assessment', fact: 'The Mauryas attached greater importance to assessment (samaharta) than to treasury storage (sannidhata).', trap: 'Samaharta was the head of the Mauryan navy under Chandragupta Maurya.', why: 'Samaharta supervised tax assessment across the empire; harm done by him was deemed more serious than by sannidhata.' },
+      { k: 'Rajukas', v: 'Ashokan officers vested with authority to reward & punish', fact: 'Ashoka appointed rajukas who were vested with the authority of not only rewarding people but also punishing them.', trap: 'Rajukas were strictly religious monks barred from administering justice.', why: 'Rajukas administered justice in Ashoka\'s empire to uphold dharma and social order.' },
+      { k: 'Tirthas', v: 'Highest Mauryan functionaries paid up to 48,000 panas', fact: 'Important Mauryan functionaries called tirthas (mantrin, purohita, senapati, yuvaraja) were paid up to 48,000 panas in cash.', trap: 'Tirthas were unpaid village elders who served only during famine relief.', why: 'Tirthas received massive cash salaries, contrasting sharply with lowest employees paid 10–60 panas.' },
+      { k: 'Dushtamatyas', v: 'Wicked provincial bureaucrats complained of at Taxila', fact: 'Citizens of Taxila complained against wicked bureaucrats (dushtamatyas), prompting Ashoka to introduce rotation of officers.', trap: 'Dushtamatyas were foreign Greek ambassadors expelled by Bindusara.', why: 'Oppressive provincial officers (dushtamatyas) in Taxila, Tosali, and Ujjain were rotated by Ashoka.' },
+      { k: '27 Adhyakshas', v: 'Superintendents regulating state economic activities', fact: 'According to the Arthashastra, the Mauryan state appointed 27 adhyakshas to regulate agriculture, trade, weights, and mining.', trap: 'The Mauryan state followed a strict laissez-faire policy with no state monopoly in mining or arms.', why: 'The Mauryan state exercised extensive economic control, including monopolies in mining, liquor, and arms.' }
+    ]
+  },
+  {
+    id: 'P-RS-5', book: 'ancient', unit: 'RS-U7', title: 'Post-Maurya, Satavahana & Sangam Economy',
+    cite: 'R. S. Sharma — Ancient India, Ch. 15–18', col1: 'Term / Site', col2: 'Historical Significance',
+    items: [
+      { k: 'Strategos', v: 'Military governor introduced by Indo-Greeks', fact: 'The Indo-Greeks introduced military governorship by appointing governors called strategos.', trap: 'Strategos was the Satavahana title for a village headman in Andhra.', why: 'Greek rulers used strategos (military governors) to maintain control over conquered territories.' },
+      { k: 'Gaulmika', v: 'Satavahana rural military regiment head', fact: 'In the Satavahana kingdom, rural administration was placed under a gaulmika heading 9 chariots, 9 elephants, 25 horses, and 45 foot-soldiers.', trap: 'Gaulmika was a peaceful guild banker in Mathura during Kushan rule.', why: 'Posting a gaulmika in the countryside reflected the military character of Satavahana rural control.' },
+      { k: 'Kataka & Skandhavara', v: 'Military camps serving as administrative centres', fact: 'Satavahana inscriptions frequently mention kataka and skandhavaras, military camps acting as administrative centres while the king stayed there.', trap: 'Kataka and skandhavara were Buddhist rock-cut monasteries in Karle and Nasik.', why: 'These terms denoted royal military camps that doubled as mobile administrative headquarters.' },
+      { k: 'Yavanapriya', v: 'Sanskrit name for Indian pepper prized by Romans', fact: 'Because westerners were very fond of Indian pepper, it came to be called yavanapriya in Sanskrit.', trap: 'Yavanapriya was the Sanskrit term for Roman wine amphorae imported at Arikamedu.', why: 'Pliny lamented Rome\'s gold drain in A.D. 77 largely due to luxury imports like pepper (yavanapriya).' },
+      { k: 'Sataka', v: 'Special type of cloth manufactured at Mathura', fact: 'During the post-Maurya age, Mathura became a great centre for manufacturing a special cloth called sataka.', trap: 'Sataka was a lead coin issued by the Ikshvakus of Nagarjunakonda.', why: 'Sataka was Mathura\'s renowned textile product alongside flourishing dyeing vats at Uraiyur and Arikamedu.' }
+    ]
+  },
+  {
+    id: 'P-RS-6', book: 'ancient', unit: 'RS-U8', title: 'Gupta, Eastern India & Harsha Polity',
+    cite: 'R. S. Sharma — Ancient India, Ch. 19–22', col1: 'Term / Fact', col2: 'Historical Detail',
+    items: [
+      { k: 'Kumaramatyas', v: 'Most important Gupta officers in home provinces', fact: 'The most important officers in the Gupta empire were kumaramatyas, appointed by the king in home provinces and possibly paid in cash.', trap: 'Kumaramatyas were strictly hereditary tribal chiefs in Assam who paid tribute to Samudragupta.', why: 'Kumaramatyas formed the core Gupta administrative cadre, though posts later became hereditary and combined.' },
+      { k: 'Bhukti & Vishaya', v: 'Gupta provincial division (uparika) & district (vishayapati)', fact: 'The Gupta empire was divided into bhuktis under uparikas, subdivided into vishayas under vishayapatis, and in eastern India into vithis.', trap: 'Under the Guptas, vishaya was the largest provincial unit and bhukti was a single village.', why: 'The hierarchy ran Empire -> Bhukti (province) -> Vishaya (district) -> Vithi (in east) -> Village.' },
+      { k: 'Vishti', v: 'Forced labour in central & western India', fact: 'In central and western India during Gupta times, villagers were subjected to forced labour called vishti for serving the royal army and officials.', trap: 'Vishti was a voluntary cash donation made by silk-weaver guilds at Mandasor.', why: 'Vishti was unpaid forced labour exacted from rural peasants alongside land taxes.' },
+      { k: 'Mandasor Silk Weavers', v: 'Guild migrating from Lata (Gujarat) to Malwa (A.D. 473)', fact: 'In A.D. 473, a guild of silk weavers migrated from Lata in Gujarat to Mandasor in Malwa and adopted non-productive professions due to slackening demand.', trap: 'The Mandasor inscription of A.D. 473 celebrates an unprecedented boom in Gujarat silk exports to Rome.', why: 'Their migration and shift away from weaving is key evidence of declining foreign silk trade in late Gupta times.' },
+      { k: 'Pundravardhanabhukti', v: 'North Bengal copper-plate land sales in dinaras', fact: 'From A.D. 432–33, copper-plates in Pundravardhanabhukti (north Bengal) record land purchases with gold dinaras for tax-free religious endowments.', trap: 'Pundravardhanabhukti was a Satavahana port on the Malabar coast using lead coins.', why: 'These north Bengal land-sale charters show involvement of scribes, merchants, and artisans in local administration.' }
+    ]
+  },
+
+  // --- 6 SATISH CHANDRA PART II POOLS ---
+  {
+    id: 'P-SC-1', book: 'medieval', unit: 'SC-12', title: 'Babur & Sher Shah Sur Reforms',
+    cite: 'Satish Chandra — Medieval India, Ch. XII', col1: 'Term / Reform', col2: 'Exact Feature',
+    items: [
+      { k: 'Rumi Device', v: 'Ottoman tactic of chained carts & breastworks', fact: 'At Panipat (1526), Babur lashed carts together with breastworks between them for gunners—a tactic he called the Ottoman (Rumi) device.', trap: 'The Rumi device was a naval formation used by Bahadur Shah of Gujarat against the Portuguese.', why: 'Ottomans had used this chained-wagon defence against Shah Ismail of Iran, and Babur adapted it with Ustad Ali and Mustafa.' },
+      { k: 'Ray & Patta', v: 'Sher Shah\'s crop-rate schedule & peasant title deed', fact: 'Sher Shah drew up a crop-wise schedule of rates (ray) based on good, bad, and middling land, and gave each peasant a written patta.', trap: 'Under Sher Shah, patta was a customs receipt issued only to foreign merchants at Sikrigali.', why: 'Patta recorded the area sown, crop type, and exact state demand (1/3rd average produce) so peasants knew their dues.' },
+      { k: 'Shahna', v: 'Custodian overseeing watchmen at Sher Shah\'s sarais', fact: 'Every one of Sher Shah\'s 1,700 sarais had watchmen under a shahna and separate lodgings for Hindus and Muslims.', trap: 'Shahna was the supreme judge of the Sur empire who codified Islamic law.', why: 'Shahna managed each sarai, which also served as a dak-chowki news relay stage.' },
+      { k: 'Famine Cess (Sur)', v: 'Two and a half seers per bigha', fact: 'To guard against famine and natural calamities, Sher Shah levied a cess of two and a half seers per bigha.', trap: 'Sher Shah abolished all famine cesses and distributed free grain only in Delhi.', why: 'This 2.5 seers/bigha cess funded emergency grain reserves against natural calamities.' },
+      { k: 'Shiqdar & Munsif', v: 'Pargana law-and-order & revenue officers under Sher Shah', fact: 'In Sher Shah\'s pargana, the shiqdar handled law and order while the munsif (amil) handled land revenue, with accounts in Persian and Hindavi.', trap: 'Sher Shah abolished the pargana and sarkar units inherited from the Delhi Sultanate.', why: 'Sher Shah retained pargana and sarkar units while refining official designations and bilingual accounts.' }
+    ]
+  },
+  {
+    id: 'P-SC-2', book: 'medieval', unit: 'SC-13', title: 'Akbar\'s Revenue, Administration & Religion',
+    cite: 'Satish Chandra — Medieval India, Ch. XIII', col1: 'Institution / Term', col2: 'Exact Role',
+    items: [
+      { k: 'Karori (1573)', v: 'Officer collecting 1 crore dams & verifying qanungos', fact: 'After returning from Gujarat (1573), Akbar appointed karoris to collect a crore of dams (Rs 2,50,000) and check qanungos\' figures.', trap: 'Karoris were military commanders holding a zat rank of 10,000.', why: 'Data gathered by karoris on local produce and prices laid the foundation for the 1580 dahsala system.' },
+      { k: 'Nasaq / Kankut', v: 'Rough appraisement based on past dues & crop inspection', fact: 'Alongside zabti and batai, Akbar\'s empire used nasaq (also called kankut), a rough calculation based on past payments and crop inspection.', trap: 'Nasaq was a cash-only tax applied exclusively to indigo and sugarcane.', why: 'Nasaq estimated village/peasant dues roughly, whereas zabti required precise bamboo-and-iron-ring measurement.' },
+      { k: 'Polaj, Parati, Chachar, Banjar', v: 'Fourfold land classification by continuity of cultivation', fact: 'Under Akbar, annually cultivated land was polaj, briefly fallow was parati, fallow 2–3 years was chachar, and longer was banjar.', trap: 'Banjar land was charged double the polaj rate to penalise peasants for leaving land uncultivated.', why: 'Chachar and banjar were assessed at concessional rates rising gradually to full polaj rates to encourage wasteland reclamation.' },
+      { k: 'Ghusal Khana', v: 'Akbar\'s private consultation chamber for ministers', fact: 'For confidential consultations, Akbar called ministers to a chamber near his bathing apartment, which came to be called ghusal khana.', trap: 'Ghusal khana was the public balcony where Akbar gave jharoka darshan every morning.', why: 'Jharoka darshan and diwan-i-am were public; ghusal khana was the private ministerial chamber.' },
+      { k: 'Farr-i-izadi', v: 'Abul Fazl\'s concept of divine illumination of a true ruler', fact: 'Abul Fazl explained that a true ruler\'s office depended on divine illumination (Farr-i-izadi), with no intermediary between God and the king.', trap: 'Farr-i-izadi was a tax levied on non-Muslims who refused to join Tauhid-i-Ilahi.', why: 'Farr-i-izadi underpinned Akbar\'s paternal sovereignty and policy of sulh-kul (peace to all).' }
+    ]
+  },
+  {
+    id: 'P-SC-3', book: 'medieval', unit: 'SC-14', title: 'Deccan Sultanates & Cultural Synthesis',
+    cite: 'Satish Chandra — Medieval India, Ch. XIV', col1: 'Deccan Feature', col2: 'Historical Detail',
+    items: [
+      { k: 'Afaqis / Gharibs', v: 'Newcomer foreign nobles clashing with local Deccanis', fact: 'Deccan politics was torn by factional hostility between local Deccanis (including Habshis) and Newcomers (afaqis or gharibs).', trap: 'Afaqis were Maratha foot-soldiers recruited exclusively by Shivaji in the Konkan.', why: 'Afaqi vs Deccani rivalry frequently turned noble factions into king-makers in Ahmadnagar and Bijapur.' },
+      { k: 'Kitab-i-Nauras', v: 'Musical treatise composed by Ibrahim Adil Shah II', fact: 'Ibrahim Adil Shah II (Abla Baba / Jagat Guru) composed Kitab-i-Nauras setting songs to ragas and freely invoked Saraswati.', trap: 'Kitab-i-Nauras was a Persian military manual written by Malik Ambar.', why: 'Ibrahim Adil Shah II built Nauraspur for musicians and patronised Pandharpur.' },
+      { k: 'Malik Ambar', v: 'Abyssinian Peshwa of Ahmadnagar who used Maratha bargis', fact: 'Malik Ambar rallied Maratha bargis in guerrilla warfare against the Mughals and replaced ijara with Todar Mal\'s zabti system.', trap: 'Malik Ambar surrendered Ahmadnagar peacefully to Akbar in 1600 without resistance.', why: 'Ambar frustrated Jahangir\'s consolidation for two decades and trained Marathas in guerrilla warfare.' },
+      { k: 'Madanna & Akkanna', v: 'Brothers dominating Golconda administration (1672–87)', fact: 'From 1672 until Golconda\'s fall, administrative and military affairs were dominated by the brothers Madanna and Akkanna.', trap: 'Madanna and Akkanna were Bijapur generals who allied with Aurangzeb against Shivaji.', why: 'They pursued a tripartite alliance of Golconda, Bijapur, and Shivaji against the Mughals.' },
+      { k: 'Gol Gumbaz (1660)', v: 'Bijapur mausoleum with largest single dome', fact: 'Built in 1660 in Bijapur, the Gol Gumbaz features the largest single dome ever constructed, balanced by tall tapering corner minarets.', trap: 'The Gol Gumbaz was built in Hyderabad by Muhammad Quli Qutb Shah in 1591.', why: 'Quli Qutb Shah built the Char Minar in Hyderabad (1591–92); Gol Gumbaz and Ibrahim Rauza are Bijapur masterpieces.' }
+    ]
+  },
+  {
+    id: 'P-SC-4', book: 'medieval', unit: 'SC-15', title: '17th-Century Mansabdari, Army & Frontier',
+    cite: 'Satish Chandra — Medieval India, Ch. XV', col1: 'System / Event', col2: 'Exact Detail',
+    items: [
+      { k: 'Du-aspah Sih-aspah', v: 'Jahangir\'s rank doubling troopers without raising zat', fact: 'Jahangir introduced du-aspah sih-aspah so selected nobles maintained double the trooper quota indicated by their sawar rank without raising zat.', trap: 'Du-aspah sih-aspah halved a noble\'s cavalry requirement while doubling his personal zat salary.', why: 'A noble with 3000 zat / 3000 sawar du-aspah sih-aspah had to maintain 6000 troopers (or 2000 under Shah Jahan\'s 1/3rd rule).' },
+      { k: 'Month-Scale (Shah Jahan)', v: '10, 8, 6 or 5-month scaling of salaries & remounts', fact: 'Under Shah Jahan, mansabdar salaries and horse quotas were scaled to 10, 8, 6, or 5 months; most Marathas were on a 5-month scale or less.', trap: 'The month-scale applied strictly to cash-paid infantrymen and never to jagirdars.', why: 'The month-scale applied to both jagir-holders and cash-paid mansabdars, reducing required remounts.' },
+      { k: 'Jama-dami', v: 'Assessed income register of jagirs in dams (40 dams = Re 1)', fact: 'For assigning jagirs, the revenue department maintained jama-dami—assessed income calculated in dams at 40 dams to a rupee.', trap: 'Jama-dami was a poll tax collected from European trading companies at Surat.', why: 'Accurate jama-dami was vital; if inflated, jagirdars failed to receive their due salary and neglected contingents.' },
+      { k: 'Barah Bhuiyan', v: 'East Bengal confederacy subdued by Islam Khan', fact: 'Under Jahangir, governor Islam Khan subdued Musa Khan and the Barah (twelve) Bhuiyan at Sonargaon and shifted Bengal\'s capital to Dacca.', trap: 'The Barah Bhuiyan were twelve Rajput clans who fought Akbar at Haldighati.', why: 'Subduing Musa Khan and Usman Khan firmly entrenched Mughal authority in east Bengal.' },
+      { k: 'Artillery of the Stirrup', v: '50 light brass field-pieces praised by Bernier', fact: 'French traveller Bernier praised the Mughal light "artillery of the stirrup"—50 brass field pieces on painted carriages drawn by horses.', trap: 'Bernier praised Mughal infantry as the most disciplined flint-gun force in Asia.', why: 'Bernier praised the light stirrup artillery but criticized the Mughal infantry as an undisciplined rabble.' }
+    ]
+  },
+  {
+    id: 'P-SC-5', book: 'medieval', unit: 'SC-16', title: 'Mughal Economy, Trade & Society',
+    cite: 'Satish Chandra — Medieval India, Ch. XVI', col1: 'Economic Term / Fact', col2: 'Exact Meaning',
+    items: [
+      { k: 'Khudkasht & Pahis', v: 'Resident peasant proprietors vs migrant tenant cultivators', fact: 'Peasants who owned the land they tilled were khudkasht, while landless/migrant peasants tilling others\' land were called pahis.', trap: 'Khudkasht were hereditary zamindars who never tilled land, while pahis were royal revenue collectors.', why: 'Tulsidas noted that pahi cultivation without one\'s own plough and bullocks was a source of misery.' },
+      { k: 'Hundi & Sarrafs', v: 'Indigenous letter of credit with discount & transit insurance', fact: 'Sarrafs transmitted money across India and West Asia via hundis, cashed at a discount that often included transit insurance.', trap: 'Hundi was a forced labour obligation imposed on urban artisans by Mughal karkhanas.', why: 'English and Dutch traders in 17th-century Gujarat admired the highly developed Indian hundi financial network.' },
+      { k: 'Rahdari', v: 'Internal road cess declared illegal by Mughals', fact: 'Mughal emperors levied a uniform tax at empire entry points and declared internal road cesses (rahdari) illegal.', trap: 'Rahdari was the official Mughal customs duty levied at Surat and Hoogly ports.', why: 'Though some local rajas still tried to collect it, rahdari was officially prohibited to promote commerce.' },
+      { k: 'Bihar Saltpetre', v: 'Best quality gunpowder ingredient & ship ballast', fact: 'European companies developed exports of Bihar saltpetre, prized both for European gunpowder and as ship ballast.', trap: 'The best quality saltpetre in Mughal India was mined exclusively in the Khetri hills of Rajasthan.', why: 'Bihar produced the finest saltpetre, helping eastern exports match Coromandel exports by century\'s end.' },
+      { k: 'Pietra Dura', v: 'Semi-precious stone floral inlay on marble', fact: 'Towards the end of Jahangir\'s reign (Itimaduddaula\'s tomb), marble buildings decorated with semi-precious stone floral inlay (pietra dura) began.', trap: 'Pietra dura was a glazed blue-tile roofing technique introduced by Sher Shah at Sasaram.', why: 'Pietra dura became a signature decorative feature of Shah Jahan\'s Taj Mahal.' }
+    ]
+  },
+  {
+    id: 'P-SC-6', book: 'medieval', unit: 'SC-18', title: 'Aurangzeb, Regional Revolts & Marathas',
+    cite: 'Satish Chandra — Medieval India, Ch. XVII–XVIII', col1: 'Institution / Event', col2: 'Historical Detail',
+    items: [
+      { k: 'Zawabit-i-Alamgiri', v: 'Compendium of Aurangzeb\'s secular decrees', fact: 'While standing on Hanafi law, Aurangzeb issued secular decrees (zawabit) collected in Zawabit-i-Alamgiri that often modified shara in practice.', trap: 'Zawabit-i-Alamgiri was a treatise on classical Indian music dedicated to Aurangzeb.', why: 'Zawabits addressed practical Indian governance conditions not provided for in the shara.' },
+      { k: 'Paga & Silahdars', v: 'Shivaji\'s regular salaried cavalry vs loose auxiliaries', fact: 'Shivaji\'s regular army (paga, 30,000–40,000 cavalry) was distinct from loose auxiliaries (silahdars) and supervised by salaried havaldars.', trap: 'Paga referred to Maratha naval ships while silahdars were hereditary village accountants.', why: 'Shivaji maintained strict discipline in his regular paga cavalry and banned women or dancing girls from camp.' },
+      { k: 'Fort Administration (Shivaji)', v: 'Three officers of equal rank per fort', fact: 'To guard against treachery, Shivaji placed three men of equal rank in charge of each fort.', trap: 'Shivaji entrusted each fort to a single hereditary deshmukh with unchecked authority.', why: 'Dividing fort authority among three equal-rank officers prevented defection or treason.' },
+      { k: 'Mirasdars', v: 'Hereditary Maharashtra landholders supervised by Shivaji', fact: 'Sabhasad noted that hereditary mirasdars built village bastions and paid little revenue; Shivaji destroyed their bastions and forced submission.', trap: 'Mirasdars were Mughal revenue officials posted in Bijapur after 1686.', why: 'Shivaji curbed unruly mirasdars without abolishing the deshmukhi system.' },
+      { k: 'Chauth', v: '1/4th land revenue levy on neighbouring Mughal territories', fact: 'Shivaji supplemented his state income by levying chauth (one-fourth of land revenue) on neighbouring Mughal territories.', trap: 'Chauth was collected exclusively from peasants inside Shivaji\'s core Swarajya.', why: 'Chauth was levied on external/neighbouring Mughal lands, while Annaji Datto\'s 1679 assessment governed Swarajya.' }
+    ]
+  }
+];
+
+/* ============================================================================
+   6. PROCEDURAL GENERATOR (SAME-DOMAIN, NON-CIRCULAR, BALANCED ANSWERS)
+   ============================================================================ */
+function genProcedural(rng, bookScope, unitKey) {
+  let pools = DOMAIN_POOLS.filter(p =>
+    (bookScope === 'all' || p.book === bookScope) &&
+    (!unitKey || unitKey === 'all' || p.unit === unitKey)
+  );
+  if (!pools.length) pools = DOMAIN_POOLS.filter(p => bookScope === 'all' || p.book === bookScope);
+  if (!pools.length) pools = DOMAIN_POOLS;
+
+  const pool = rPick(rng, pools);
+  const mode = rInt(rng, 3); // 0: Roman 3-stmt, 1: How Many Pairs, 2: Stmt I-II
+
+  if (mode === 0) {
+    // 3-Statement Roman Numeral (I, II, III) strictly from SAME pool
+    const picked = rSample(rng, pool.items, 3);
+    const numTrue = rPick(rng, [1, 2, 2, 3]);
+    const falseIdxs = new Set(rShuffle(rng, [0, 1, 2]).slice(numTrue));
+    const rom = ['I', 'II', 'III'];
+
+    const items = picked.map((it, idx) => {
+      const ok = !falseIdxs.has(idx);
+      return { label: rom[idx], text: ok ? it.fact : it.trap, ok, why: it.why };
+    });
+    const trueLabels = items.filter(i => i.ok).map(i => i.label);
+    const fmt = arr => arr.length === 3 ? 'I, II and III' : arr.length === 2 ? `${arr[0]} and ${arr[1]} only` : `${arr[0]} only`;
+    const correctOpt = fmt(trueLabels);
+    const allCodes = ['I only', 'II only', 'III only', 'I and II only', 'II and III only', 'I and III only', 'I, II and III'];
+    const options = rShuffle(rng, [correctOpt, ...rSample(rng, allCodes.filter(c => c !== correctOpt), 3)]);
+
+    return {
+      id: 'PG-R-' + fnv1a(pool.id + items.map(i => i.text).join('|')).toString(36).slice(0, 7),
+      book: pool.book,
+      unit: pool.unit,
+      stem: `With reference to ${pool.title}, consider the following statements:`,
+      renderType: 'statements',
+      items: items.map(i => ({ label: i.label, text: i.text })),
+      options,
+      correctIndex: options.indexOf(correctOpt),
+      explanation: items.map(i => `${i.label} (${i.ok ? 'Correct' : 'Incorrect'}): ${i.why}`).join(' '),
+      cite: pool.cite
+    };
+  }
+
+  if (mode === 1) {
+    // How Many Pairs (3 pairs, balanced across Only one / Only two / All three / None)
+    const picked = rSample(rng, pool.items, 3);
+    const correctCount = rPick(rng, [0, 1, 2, 3]);
+    const wrongIdxs = new Set(rShuffle(rng, [0, 1, 2]).slice(correctCount));
+    const rom = ['I', 'II', 'III'];
+
+    const rows = picked.map((it, idx) => {
+      if (!wrongIdxs.has(idx)) {
+        return { k: `${rom[idx]}. ${it.k}`, v: it.v, ok: true, why: it.why, rawK: it.k, actual: it.v };
+      }
+      const dist = rPick(rng, pool.items.filter(x => x.k !== it.k));
+      return { k: `${rom[idx]}. ${it.k}`, v: dist.v, ok: false, why: `${it.k} actually refers to: ${it.v}.`, rawK: it.k, actual: it.v };
+    });
+
+    const opts = ['Only one', 'Only two', 'All three', 'None'];
+    const idxMap = { 1: 0, 2: 1, 3: 2, 0: 3 };
+
+    return {
+      id: 'PG-P-' + fnv1a(pool.id + rows.map(r => r.k + r.v).join('|')).toString(36).slice(0, 7),
+      book: pool.book,
+      unit: pool.unit,
+      stem: `Consider the following pairs regarding ${pool.title}:`,
+      renderType: 'pairs',
+      cols: [pool.col1, pool.col2],
+      rows: rows.map(r => ({ k: r.k, v: r.v })),
+      options: opts,
+      correctIndex: idxMap[correctCount],
+      explanation: rows.map((r, i) => `Pair ${rom[i]} (${r.ok ? 'Correct' : 'Incorrect'}): ${r.why}`).join(' '),
+      cite: pool.cite
+    };
+  }
+
+  // Mode 2: Two-Statement Verification (Same Pool, Balanced)
+  const picked = rSample(rng, pool.items, 2);
+  const pattern = rPick(rng, [0, 1, 2, 3]); // 0: 1 only, 1: 2 only, 2: Both, 3: Neither
+  const ok1 = pattern === 0 || pattern === 2;
+  const ok2 = pattern === 1 || pattern === 2;
+  return {
+    id: 'PG-S-' + fnv1a(pool.id + picked[0].k + picked[1].k + pattern).toString(36).slice(0, 7),
+    book: pool.book,
+    unit: pool.unit,
+    stem: `With reference to ${pool.title}, consider the following statements:`,
+    renderType: 'statements',
+    items: [
+      { label: '1', text: ok1 ? picked[0].fact : picked[0].trap },
+      { label: '2', text: ok2 ? picked[1].fact : picked[1].trap }
+    ],
+    options: ['1 only', '2 only', 'Both 1 and 2', 'Neither 1 nor 2'],
+    correctIndex: pattern,
+    explanation: `Statement 1 (${ok1 ? 'Correct' : 'Incorrect'}): ${picked[0].why} Statement 2 (${ok2 ? 'Correct' : 'Incorrect'}): ${picked[1].why}`,
+    cite: pool.cite
+  };
+}
+
+function drawQuestion(rng, bookScope, unitKey, usedIds) {
+  const hcCandidates = HANDCRAFTED_QS.filter(q =>
+    (bookScope === 'all' || q.book === bookScope) &&
+    (!unitKey || unitKey === 'all' || q.unit === unitKey) &&
+    (!usedIds || !usedIds.has(q.id))
+  );
+  if (hcCandidates.length > 0 && ((unitKey && unitKey !== 'all') || rng() < 0.52)) {
+    const q = rPick(rng, hcCandidates);
+    if (usedIds) usedIds.add(q.id);
+    return q;
+  }
+  for (let i = 0; i < 16; i++) {
+    const q = genProcedural(rng, bookScope, unitKey);
+    if (!usedIds || !usedIds.has(q.id) || i === 15) {
+      if (usedIds) usedIds.add(q.id);
+      return q;
+    }
+  }
+  return HANDCRAFTED_QS[0];
+}
+
+/* ============================================================================
+   7. SINGLE SOURCE OF TRUTH STATE & PERSISTENCE
+   ============================================================================ */
+function emptyStats() {
+  return { seen: 0, attempted: 0, correct: 0, wrong: 0, safeSkipped: 0, blanks: 0, net: 0 };
+}
+
+let state = {
+  theme: 'dark',
+  examMode: 'UPSC', // 'UPSC' | 'BPSC'
+  filters: { book: 'all', chapter: 'all' },
+  stats: { UPSC: emptyStats(), BPSC: emptyStats() },
+  mistakes: [],     // { q, userChoice, ts }
+  bookmarks: [],    // { q, ts }
+  chapterProgress: {}, // unitKey -> [qId, ...]
+  activeSession: null
+};
+
+(function hydrate() {
+  const raw = SafeStorage.get(STORAGE_KEY);
+  if (!raw) return;
+  try {
+    const p = JSON.parse(raw);
+    if (p && typeof p === 'object') {
+      state = {
+        ...state,
+        ...p,
+        filters: { ...state.filters, ...(p.filters || {}) },
+        stats: {
+          UPSC: { ...emptyStats(), ...(p.stats && p.stats.UPSC) },
+          BPSC: { ...emptyStats(), ...(p.stats && p.stats.BPSC) }
+        },
+        chapterProgress: p.chapterProgress || {},
+        mistakes: Array.isArray(p.mistakes) ? p.mistakes : [],
+        bookmarks: Array.isArray(p.bookmarks) ? p.bookmarks : []
+      };
+    }
+  } catch (e) {}
+})();
+
+let lastSavedAt = 0;
+function persist() {
+  SafeStorage.set(STORAGE_KEY, JSON.stringify(state));
+  lastSavedAt = Date.now();
+}
+
+function recordChapterProgress(q) {
+  if (!q || !q.unit) return;
+  if (!Array.isArray(state.chapterProgress[q.unit])) state.chapterProgress[q.unit] = [];
+  if (!state.chapterProgress[q.unit].includes(q.id)) {
+    state.chapterProgress[q.unit].push(q.id);
+  }
+}
+
+function calcAccuracy(st) {
+  return st.attempted > 0 ? Math.round((st.correct / st.attempted) * 100) + '%' : '—';
+}
+
+// Runtime variables
+let currentRoute = '#/practice';
+let endlessQ = null;
+let endlessAns = null; // { selected, isRight }
+let endlessCounter = 1;
+let endlessUsed = new Set();
+let challengeScope = 'ALL'; // 'ALL' | 'ANC' | 'MED'
+let challengeCodeInput = 'NCERT-ALL-2026';
+let challengeErr = '';
+let resultFilter = 'all'; // 'all' | 'wrong' | 'skipped' | 'correct'
+let mistakesSubTab = 'wrong'; // 'wrong' | 'bookmarks'
+let timerHandle = null;
+let pendingLeaveRoute = null;
+let dismissedStorageNotice = false;
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.remove('hidden');
+  clearTimeout(t._id);
+  t._id = setTimeout(() => t.classList.add('hidden'), 2400);
+}
+
+function fmtTime(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  return `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+}
+
+/* 3-Tier Clipboard Fallback */
+function copyTextSafe(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast('Copied to clipboard!')).catch(() => execCopy(text));
+  } else {
+    execCopy(text);
+  }
+}
+function execCopy(text) {
+  const ta = document.createElement('textarea');
+  ta.value = text;
+  ta.setAttribute('readonly', '');
+  ta.style.position = 'fixed';
+  ta.style.opacity = '0';
+  document.body.appendChild(ta);
+  ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch (e) {}
+  document.body.removeChild(ta);
+  if (ok) showToast('Copied to clipboard!');
+  else openCopyModal(text);
+}
+
+/* ============================================================================
+   8. TIMED MOCK (20-Q) & FRIEND CHALLENGE (15-Q) ENGINE
+   ============================================================================ */
+function isTimedRoute(r) { return r === '#/mock' || r === '#/challenge'; }
+function hasActiveUnsubmitted() {
+  const s = state.activeSession;
+  return !!(s && !s.submitted && Array.isArray(s.questions) && s.questions.length > 0);
+}
+function isChallengeLocked() {
+  const s = state.activeSession;
+  return !!(s && s.type === 'challenge' && !s.submitted);
+}
+
+function stopTimer() {
+  if (timerHandle) { clearInterval(timerHandle); timerHandle = null; }
+}
+
+function startTimer() {
+  stopTimer();
+  const s = state.activeSession;
+  if (!s || s.submitted || s.paused) return;
+  timerHandle = setInterval(() => {
+    if (!state.activeSession || state.activeSession.submitted || state.activeSession.paused) {
+      stopTimer(); return;
+    }
+    state.activeSession.timeLeft = Math.max(0, state.activeSession.timeLeft - 1);
+    const el = document.getElementById('live-timer');
+    if (el) el.textContent = fmtTime(state.activeSession.timeLeft);
+    if (state.activeSession.timeLeft % 5 === 0) persist();
+    if (state.activeSession.timeLeft <= 0) {
+      stopTimer();
+      finalizeSubmit(true);
+    }
+  }, 1000);
+}
+
+function startMock() {
+  stopTimer();
+  const used = new Set();
+  const qs = [];
+  for (let i = 0; i < 20; i++) {
+    qs.push(drawQuestion(Math.random, state.filters.book, state.filters.chapter, used));
+  }
+  state.activeSession = {
+    type: 'mock',
+    seed: null,
+    lockedMode: state.examMode,
+    lockedScope: state.filters.book,
+    questions: qs,
+    currentIndex: 0,
+    answers: {},
+    reviewFlags: {},
+    timeLeft: 1440,
+    totalTime: 1440,
+    paused: false,
+    submitted: false,
+    result: null
+  };
+  resultFilter = 'all';
+  persist();
+  navigateTo('#/mock', true);
+}
+
+function parseSeedCode(raw) {
+  const clean = (raw || '').trim().toUpperCase();
+  let m = clean.match(/^NCERT-(ALL|ANC|MED)-(\d{4})$/);
+  if (m) return { valid: true, code: clean, scopeTag: m[1], bookScope: m[1] === 'ANC' ? 'ancient' : m[1] === 'MED' ? 'medieval' : 'all' };
+  m = clean.match(/^NCERT-(\d{4})$/);
+  if (m) return { valid: true, code: `NCERT-ALL-${m[1]}`, scopeTag: 'ALL', bookScope: 'all' };
+  return { valid: false };
+}
+
+function startChallenge(raw) {
+  const parsed = parseSeedCode(raw);
+  if (!parsed.valid) {
+    challengeErr = 'Invalid seed code. Use NCERT-ALL-####, NCERT-ANC-####, or NCERT-MED-#### (4 digits).';
+    render();
+    return;
+  }
+  challengeErr = '';
+  challengeCodeInput = parsed.code;
+  challengeScope = parsed.scopeTag;
+  stopTimer();
+
+  // 100% Deterministic Seeded PRNG (Zero Math.random)
+  const rng = mulberry32(parsed.code);
+  const used = new Set();
+  const qs = [];
+  for (let i = 0; i < 15; i++) {
+    qs.push(drawQuestion(rng, parsed.bookScope, 'all', used));
+  }
+
+  state.activeSession = {
+    type: 'challenge',
+    seed: parsed.code,
+    lockedMode: state.examMode,
+    lockedScope: parsed.bookScope,
+    scopeLabel: parsed.scopeTag === 'ANC' ? 'R. S. Sharma Ancient' : parsed.scopeTag === 'MED' ? 'Satish Chandra Medieval' : 'All NCERT',
+    questions: qs,
+    currentIndex: 0,
+    answers: {},
+    reviewFlags: {},
+    timeLeft: 1080,
+    totalTime: 1080,
+    paused: false,
+    submitted: false,
+    result: null
+  };
+  resultFilter = 'all';
+  persist();
+  showToast(`Challenge ${parsed.code} started (${state.examMode} locked)`);
+  navigateTo('#/challenge', true);
+}
+
+function finalizeSubmit(auto = false) {
+  const s = state.activeSession;
+  if (!s || s.submitted) return;
+  stopTimer();
+  s.submitted = true;
+  s.paused = false;
+
+  const mode = s.lockedMode;
+  const st = state.stats[mode];
+  let correct = 0, wrong = 0, safeSkipped = 0, blanks = 0;
+
+  s.questions.forEach((q, idx) => {
+    st.seen += 1; // Seen increments ONLY on submit for timed sets
+    recordChapterProgress(q);
+    const has = Object.prototype.hasOwnProperty.call(s.answers, idx);
+    if (!has) {
+      blanks++;
+      st.blanks += 1;
+      if (mode === 'BPSC') st.net = round2(st.net - 0.33);
+      return;
+    }
+    const sel = s.answers[idx];
+    if (sel === 4) {
+      safeSkipped++;
+      st.safeSkipped += 1;
+      return;
+    }
+    st.attempted += 1;
+    if (sel === q.correctIndex) {
+      correct++;
+      st.correct += 1;
+      st.net = round2(st.net + (mode === 'UPSC' ? 2.0 : 1.0));
+    } else {
+      wrong++;
+      st.wrong += 1;
+      st.net = round2(st.net - (mode === 'UPSC' ? 0.66 : 0.33));
+      if (!state.mistakes.some(m => m.q.id === q.id)) {
+        state.mistakes.unshift({ q, userChoice: sel, ts: Date.now() });
+        if (state.mistakes.length > 120) state.mistakes.pop();
+      }
+    }
+  });
+
+  const attempted = correct + wrong;
+  const net = mode === 'UPSC'
+    ? round2(correct * 2.0 - wrong * 0.66)
+    : round2(correct * 1.0 - wrong * 0.33 - blanks * 0.33);
+
+  s.result = { correct, wrong, safeSkipped, blanks, attempted, net };
+  persist();
+  showToast(auto ? 'Time up! Test submitted.' : 'Test submitted! Full review ready.');
+  render();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+/* ============================================================================
+   9. HASH ROUTER & BACK-BUTTON TEST GUARD
+   ============================================================================ */
+const ROUTES = ['#/practice', '#/mock', '#/challenge', '#/chapters', '#/dna', '#/mistakes'];
+function cleanRoute(h) {
+  const b = (h || '#/practice').split('?')[0];
+  return ROUTES.includes(b) ? b : '#/practice';
+}
+
+function navigateTo(dest, bypass = false) {
+  const target = cleanRoute(dest);
+  if (!bypass && isTimedRoute(currentRoute) && target !== currentRoute && hasActiveUnsubmitted() && state.activeSession.type === currentRoute.slice(2)) {
+    stopTimer();
+    pendingLeaveRoute = target;
+    openLeaveModal();
+    return;
+  }
+  if (window.location.hash !== target) {
+    window.location.hash = target;
+  } else {
+    currentRoute = target;
+    onRouteEnter();
+  }
+}
+
+window.addEventListener('hashchange', () => {
+  const next = cleanRoute(window.location.hash);
+  if (isTimedRoute(currentRoute) && next !== currentRoute && hasActiveUnsubmitted() && state.activeSession.type === currentRoute.slice(2)) {
+    stopTimer();
+    pendingLeaveRoute = next;
+    history.pushState(null, '', currentRoute);
+    openLeaveModal();
+    return;
+  }
+  currentRoute = next;
+  onRouteEnter();
+});
+
+function onRouteEnter() {
+  stopTimer();
+  if (currentRoute === '#/practice') {
+    if (!endlessQ) {
+      endlessQ = drawQuestion(Math.random, state.filters.book, state.filters.chapter, endlessUsed);
+      endlessAns = null;
+    }
+  } else if (isTimedRoute(currentRoute)) {
+    const mode = currentRoute.slice(2);
+    if (state.activeSession && state.activeSession.type === mode && !state.activeSession.submitted && !state.activeSession.paused) {
+      startTimer();
+    }
+  }
+  render();
+  window.scrollTo({ top: 0, behavior: 'auto' });
+}
+
+/* ============================================================================
+   10. UI RENDERING (SPOILER-FREE CARDS + FULL REVIEW + PROGRESS RINGS)
+   ============================================================================ */
+function syncChrome() {
+  document.documentElement.setAttribute('data-theme', state.theme);
+  document.getElementById('svg-sun').classList.toggle('hidden', state.theme === 'light');
+  document.getElementById('svg-moon').classList.toggle('hidden', state.theme === 'dark');
+
+  const locked = isChallengeLocked();
+  document.getElementById('btn-mode-UPSC').classList.toggle('active', state.examMode === 'UPSC');
+  document.getElementById('btn-mode-BPSC').classList.toggle('active', state.examMode === 'BPSC');
+  document.getElementById('btn-mode-UPSC').disabled = locked;
+  document.getElementById('btn-mode-BPSC').disabled = locked;
+  document.getElementById('btn-open-filter').disabled = locked;
+
+  let fc = 0;
+  if (state.filters.book !== 'all') fc++;
+  if (state.filters.chapter !== 'all') fc++;
+  const badge = document.getElementById('filter-count-badge');
+  badge.textContent = fc;
+  badge.classList.toggle('hidden', fc === 0);
+
+  const activeNav = currentRoute === '#/mock' ? '#/practice' : currentRoute;
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    b.classList.toggle('active', b.getAttribute('data-route') === activeNav);
+  });
+}
+
+function renderBanners() {
+  let html = '';
+  if (!SafeStorage.available && !dismissedStorageNotice) {
+    html += `
+      <div class="notice-banner">
+        <span>Storage unavailable in this browser — progress won't save. Open in Chrome/Safari.</span>
+        <button class="btn btn-ghost" id="btn-dismiss-store" style="min-height:40px;padding:0 12px;">Dismiss</button>
+      </div>`;
+  }
+  document.getElementById('banners-slot').innerHTML = html;
+}
+
+function renderStatsBar(modeOverride) {
+  const m = modeOverride || state.examMode;
+  const st = state.stats[m];
+  const scheme = m === 'UPSC'
+    ? 'UPSC: +2 / −0.66 / Skip 0'
+    : 'BPSC: +1 / −0.33 / E=0 / Blank −0.33';
+  return `
+    <div class="stats-bar">
+      <div class="stats-row">
+        <span>Seen: <strong>${st.seen}</strong> &middot; Att: <strong>${st.attempted}</strong> &middot; Wrong: <strong>${st.wrong}</strong> &middot; Acc: <strong>${calcAccuracy(st)}</strong> &middot; Net: <strong>${st.net.toFixed(2)}</strong></span>
+        ${SafeStorage.available ? `<span class="saved-pill"><span class="saved-dot"></span>Saved</span>` : ''}
+      </div>
+      <div class="stats-row" style="font-size:11.5px;">
+        <span>${scheme}</span>
+        ${isChallengeLocked() ? `<span style="color:var(--warn);font-weight:800;">${SVG.lock} Challenge Locked</span>` : ''}
+      </div>
+    </div>
+  `;
+}
+
+function renderQuestionContent(q) {
+  if (q.renderType === 'pairs' && Array.isArray(q.rows)) {
+    return `
+      <div class="pairs-list">
+        <div class="pair-head"><span>${q.cols[0]}</span><span>${q.cols[1]}</span></div>
+        ${q.rows.map(r => `<div class="pair-row"><div class="pair-k">${r.k}</div><div class="pair-v">${r.v}</div></div>`).join('')}
+      </div>
+    `;
+  }
+  if (q.renderType === 'statements' && Array.isArray(q.items)) {
+    return q.items.map(it => `
+      <div class="stmt-box">
+        <span class="stmt-label">${it.label}.</span>
+        <span>${it.text}</span>
+      </div>
+    `).join('');
+  }
+  return '';
+}
+
+function renderSideRail() {
+  const st = state.stats[state.examMode];
+  const s = state.activeSession;
+  return `
+    <aside class="side-rail">
+      <div class="card">
+        <h3 style="margin:0 0 10px;font-size:15px;">Live ${state.examMode} Tracker</h3>
+        <div class="grid-2 mb-2">
+          <div class="exp-box" style="padding:10px;"><div class="text-muted" style="font-size:12px;">Net Score</div><div class="mono" style="font-size:20px;font-weight:800;color:var(--accent);">${st.net.toFixed(2)}</div></div>
+          <div class="exp-box" style="padding:10px;"><div class="text-muted" style="font-size:12px;">Accuracy</div><div class="mono" style="font-size:20px;font-weight:800;color:var(--ok);">${calcAccuracy(st)}</div></div>
+        </div>
+        <div class="text-muted mono" style="font-size:12px;">Seen: ${st.seen} &middot; Right: ${st.correct} &middot; Wrong: ${st.wrong}</div>
+      </div>
+
+      ${s && !s.submitted && isTimedRoute(currentRoute) ? `
+        <div class="card">
+          <div class="flex-between mb-2">
+            <h3 style="margin:0;font-size:15px;">Question Palette</h3>
+            <span class="mono text-muted" style="font-size:12px;">${Object.keys(s.answers).length}/${s.questions.length}</span>
+          </div>
+          <div class="palette-grid">
+            ${s.questions.map((_, i) => {
+              const isAns = Object.prototype.hasOwnProperty.call(s.answers, i);
+              const isRev = !!s.reviewFlags[i];
+              const sym = isAns && isRev ? '✓★' : isRev ? '★' : isAns ? '✓' : '—';
+              const cls = (i === s.currentIndex ? 'cur ' : '') + (isRev ? 'rev' : isAns ? 'ans' : '');
+              return `<button class="pal-btn rail-pal-btn ${cls}" data-qidx="${i}"><span>${i + 1}</span><span style="font-size:10px;">${sym}</span></button>`;
+            }).join('')}
+          </div>
+        </div>
+      ` : `
+        <div class="card">
+          <h3 style="margin:0 0 8px;font-size:15px;">Keyboard Shortcuts</h3>
+          <div class="text-muted mono" style="font-size:12px;line-height:1.8;">
+            <strong>A–E</strong> Select option<br>
+            <strong>N / &rarr;</strong> Next question<br>
+            <strong>S</strong> Skip &middot; <strong>B</strong> Save<br>
+            <strong>M</strong> Mark Review &middot; <strong>P</strong> Pause<br>
+            <strong>Esc</strong> Close modal
+          </div>
+        </div>
+      `}
+    </aside>
+  `;
+}
+
+function renderPracticeScreen() {
+  const q = endlessQ;
+  const answered = !!endlessAns;
+  const isBm = q && state.bookmarks.some(b => b.q.id === q.id);
+  const letters = ['A', 'B', 'C', 'D'];
+  const resume = hasActiveUnsubmitted();
+
+  const mainCol = `
+    <div>
+      ${resume ? `
+        <div class="card" style="border-color:var(--accent);background:var(--accent-soft);">
+          <div class="flex-between">
+            <div>
+              <strong style="font-size:14.5px;">Resume ${state.activeSession.type === 'challenge' ? 'Challenge ' + state.activeSession.seed : '20-Q Mock'}</strong>
+              <div style="font-size:12.5px;">Q ${state.activeSession.currentIndex + 1} / ${state.activeSession.questions.length} &middot; ${fmtTime(state.activeSession.timeLeft)} left</div>
+            </div>
+            <button id="btn-resume-sess" class="btn btn-primary">Resume</button>
+          </div>
+        </div>
+      ` : ''}
+
+      <div class="mode-bar">
+        <button class="mode-pill active" id="m-endless">Endless</button>
+        <button class="mode-pill" id="m-mock">Mock</button>
+        <button class="mode-pill" id="m-chal">Challenge</button>
+      </div>
+
+      <div class="filter-strip" aria-label="Book Filters">
+        <button class="chip qf-book ${state.filters.book === 'all' ? 'active' : ''}" data-book="all">All NCERT</button>
+        <button class="chip qf-book ${state.filters.book === 'ancient' ? 'active' : ''}" data-book="ancient">Ancient</button>
+        <button class="chip qf-book ${state.filters.book === 'medieval' ? 'active' : ''}" data-book="medieval">Medieval</button>
+        ${state.filters.chapter !== 'all' ? `<button class="chip active" id="btn-clr-unit">Unit Filter &times;</button>` : ''}
+      </div>
+
+      ${renderStatsBar()}
+
+      ${q ? `
+        <article class="card">
+          <!-- SPOILER-FREE TOP ROW: ONLY Question Counter + Save Button -->
+          <div class="flex-between mb-2">
+            <span class="pill pill-accent mono">Q-${endlessCounter}</span>
+            <button id="btn-end-bm" class="btn btn-ghost" style="min-height:44px;padding:0 12px;">
+              ${isBm ? SVG.bookmarkFill : SVG.bookmark}
+              <span>${isBm ? 'Saved' : 'Save'}</span>
+            </button>
+          </div>
+
+          <p class="q-stem">${q.stem}</p>
+          ${renderQuestionContent(q)}
+
+          <div class="opt-list">
+            ${q.options.map((opt, idx) => {
+              let cls = '';
+              if (answered) {
+                if (idx === q.correctIndex) cls = 'is-correct';
+                else if (endlessAns.selected === idx) cls = 'is-wrong';
+                else cls = 'is-dim';
+              }
+              return `
+                <button class="opt-btn end-opt-btn ${cls}" data-opt="${idx}" ${answered ? 'disabled' : ''}>
+                  <span class="opt-key">${letters[idx]}</span>
+                  <span>${opt}</span>
+                </button>
+              `;
+            }).join('')}
+
+            ${state.examMode === 'BPSC' ? `
+              <button class="opt-btn opt-e end-opt-btn ${answered && endlessAns.selected === 4 ? 'is-selected' : answered ? 'is-dim' : ''}" data-opt="4" ${answered ? 'disabled' : ''}>
+                <span class="opt-key">E</span>
+                <span>Not Attempted (Safe Skip &middot; 0 Marks)</span>
+              </button>
+            ` : ''}
+          </div>
+
+          ${!answered && state.examMode === 'UPSC' ? `
+            <button id="btn-end-skip" class="btn btn-ghost btn-full">Skip Question (0 Marks)</button>
+          ` : ''}
+
+          <!-- REVEALED ONLY AFTER ANSWERING: Verdict + Explanation + (Book Name, Chapter) in brackets -->
+          ${answered ? `
+            <div class="exp-panel">
+              <div class="flex-row">
+                ${endlessAns.selected === 4
+                  ? `<span class="pill pill-warn">Safe Skip (Option E) &middot; 0.00</span>`
+                  : endlessAns.selected === -1
+                    ? `<span class="pill pill-warn">Skipped &middot; 0.00</span>`
+                    : endlessAns.isRight
+                      ? `<span class="pill pill-ok">${SVG.check} Correct (${state.examMode === 'UPSC' ? '+2.00' : '+1.00'})</span>`
+                      : `<span class="pill pill-err">${SVG.cross} Incorrect (${state.examMode === 'UPSC' ? '−0.66' : '−0.33'})</span>`}
+              </div>
+              <div class="exp-box">
+                ${q.explanation} <strong>(${q.cite})</strong>
+              </div>
+              <button id="btn-end-next" class="btn btn-primary btn-full">
+                <span>Next Question</span>${SVG.arrowRight}
+              </button>
+            </div>
+          ` : ''}
+        </article>
+      ` : ''}
+    </div>
+  `;
+
+  return `<div class="practice-layout">${mainCol}${renderSideRail()}</div>`;
+}
+
+function renderTimedScreen(type) {
+  const s = state.activeSession;
+  if (!s || s.type !== type || !Array.isArray(s.questions) || !s.questions.length) {
+    if (type === 'challenge') return renderChallengeLobby();
+    return `
+      <div class="practice-layout">
+        <div>
+          <div class="mode-bar">
+            <button class="mode-pill" id="m-endless">Endless</button>
+            <button class="mode-pill active" id="m-mock">Mock</button>
+            <button class="mode-pill" id="m-chal">Challenge</button>
+          </div>
+          ${renderStatsBar()}
+          <section class="card">
+            <h2 style="margin:0 0 8px;font-size:19px;">20-Question Timed Mock (24:00)</h2>
+            <p class="text-muted mb-3" style="font-size:14.5px;margin:0 0 12px;">
+              Full exam simulation: answers, explanations, and book citations stay hidden until Submit. Change answers freely, pause if needed, and Mark for Review.
+            </p>
+            ${state.examMode === 'BPSC' ? `<div class="warn-box mb-3">BPSC Rule: +1 Correct &middot; −0.33 Wrong &middot; Option E (Not Attempted) = 0 &middot; Unbubbled Blank at Submit = −0.33.</div>` : ''}
+            <button id="btn-launch-mock" class="btn btn-primary btn-full">Start 20-Q Mock (24:00)</button>
+          </section>
+        </div>
+        ${renderSideRail()}
+      </div>
+    `;
+  }
+
+  // POST-SUBMIT FULL RESULT REVIEW (NEVER TRUNCATED!)
+  if (s.submitted && s.result) {
+    const r = s.result;
+    const acc = r.attempted > 0 ? Math.round((r.correct / r.attempted) * 100) + '%' : '—';
+    const letters = ['A', 'B', 'C', 'D', 'E'];
+    const filtered = s.questions.map((q, idx) => {
+      const has = Object.prototype.hasOwnProperty.call(s.answers, idx);
+      const sel = has ? s.answers[idx] : -1;
+      const cat = !has || sel === 4 ? 'skipped' : sel === q.correctIndex ? 'correct' : 'wrong';
+      return { q, idx, has, sel, cat };
+    }).filter(item => resultFilter === 'all' || item.cat === resultFilter);
+
+    return `
+      <section class="card">
+        <div class="flex-between mb-3">
+          <h2 style="margin:0;font-size:19px;">${s.type === 'challenge' ? `Challenge ${s.seed}` : '20-Q Mock'} — Result</h2>
+          <span class="pill pill-accent">${s.lockedMode} Mode</span>
+        </div>
+        <div class="grid-4 mb-3">
+          <div class="exp-box"><div class="text-muted" style="font-size:12px;">Net Score</div><div class="mono" style="font-size:21px;font-weight:800;color:var(--accent);">${r.net.toFixed(2)}</div></div>
+          <div class="exp-box"><div class="text-muted" style="font-size:12px;">Accuracy</div><div class="mono" style="font-size:21px;font-weight:800;color:var(--ok);">${acc}</div></div>
+          <div class="exp-box"><div class="text-muted" style="font-size:12px;">Correct / Wrong</div><div class="mono" style="font-size:19px;font-weight:800;">${r.correct} / ${r.wrong}</div></div>
+          <div class="exp-box"><div class="text-muted" style="font-size:12px;">Safe E / Blank</div><div class="mono" style="font-size:19px;font-weight:800;">${r.safeSkipped} / ${r.blanks}</div></div>
+        </div>
+        <div class="text-muted mono mb-3" style="font-size:12.5px;">
+          Formula: ${s.lockedMode === 'UPSC'
+            ? `(${r.correct} × 2) − (${r.wrong} × 0.66) = ${r.net.toFixed(2)}`
+            : `(${r.correct} × 1) − (${r.wrong} × 0.33) − (${r.blanks} blanks × 0.33) = ${r.net.toFixed(2)}`}
+        </div>
+        <div class="grid-2">
+          ${s.seed ? `<button id="btn-share-res" class="btn btn-ok">${SVG.share} Share Score (${s.seed})</button>` : `<button id="btn-new-mock" class="btn btn-primary">New 20-Q Mock</button>`}
+          <button id="btn-exit-review" class="btn btn-ghost">Back to Endless Practice</button>
+        </div>
+      </section>
+
+      <div class="filter-strip">
+        <button class="chip res-flt ${resultFilter === 'all' ? 'active' : ''}" data-rf="all">All (${s.questions.length})</button>
+        <button class="chip res-flt ${resultFilter === 'wrong' ? 'active' : ''}" data-rf="wrong">Wrong (${r.wrong})</button>
+        <button class="chip res-flt ${resultFilter === 'skipped' ? 'active' : ''}" data-rf="skipped">Skipped/Blank (${r.safeSkipped + r.blanks})</button>
+        <button class="chip res-flt ${resultFilter === 'correct' ? 'active' : ''}" data-rf="correct">Correct (${r.correct})</button>
+      </div>
+
+      ${filtered.map(({ q, idx, has, sel, cat }) => `
+        <article class="card">
+          <div class="flex-between mb-2">
+            <span class="pill pill-accent mono">Q ${idx + 1} / ${s.questions.length}</span>
+            ${cat === 'correct' ? `<span class="pill pill-ok">${SVG.check} Correct</span>`
+              : cat === 'wrong' ? `<span class="pill pill-err">${SVG.cross} Wrong (You: ${letters[sel]})</span>`
+              : sel === 4 ? `<span class="pill pill-warn">Safe Skip (Option E)</span>`
+              : `<span class="pill pill-warn">Unanswered Blank</span>`}
+          </div>
+          <p class="q-stem">${q.stem}</p>
+          ${renderQuestionContent(q)}
+          <div class="opt-list">
+            ${q.options.map((opt, oi) => {
+              let cls = 'is-dim';
+              if (oi === q.correctIndex) cls = 'is-correct';
+              else if (has && sel === oi) cls = 'is-wrong';
+              return `<div class="opt-btn ${cls}" style="cursor:default;"><span class="opt-key">${letters[oi]}</span><span>${opt}</span></div>`;
+            }).join('')}
+          </div>
+          <div class="exp-box">
+            ${q.explanation} <strong>(${q.cite})</strong>
+          </div>
+        </article>
+      `).join('')}
+    `;
+  }
+
+  // ACTIVE UNSUBMITTED TIMED TEST (SPOILER-FREE + PAUSE + PALETTE)
+  const q = s.questions[s.currentIndex];
+  const sel = Object.prototype.hasOwnProperty.call(s.answers, s.currentIndex) ? s.answers[s.currentIndex] : null;
+  const isRev = !!s.reviewFlags[s.currentIndex];
+  const isBm = state.bookmarks.some(b => b.q.id === q.id);
+  const letters = ['A', 'B', 'C', 'D'];
+  const ansCount = Object.keys(s.answers).length;
+
+  const mainCol = `
+    <div>
+      ${renderStatsBar(s.lockedMode)}
+
+      <div class="card" style="padding:12px 14px;">
+        <div class="flex-between">
+          <div class="flex-row">
+            <span class="pill pill-err mono">${SVG.clock} <span id="live-timer">${fmtTime(s.timeLeft)}</span></span>
+            <button id="btn-pause-toggle" class="btn btn-ghost" style="min-height:44px;padding:0 12px;">
+              ${s.paused ? SVG.play : SVG.pause}
+              <span>${s.paused ? 'Resume' : 'Pause'}</span>
+            </button>
+          </div>
+          <button id="btn-open-pal" class="btn btn-ghost" style="min-height:44px;padding:0 12px;">
+            ${SVG.grid} <span>${ansCount}/${s.questions.length}</span>
+          </button>
+        </div>
+      </div>
+
+      ${s.paused ? `
+        <div class="card pause-overlay">
+          <h3 style="margin:0 0 8px;">Test Paused</h3>
+          <p class="text-muted mb-3">Question hidden while timer is paused. Your progress is saved.</p>
+          <button id="btn-resume-overlay" class="btn btn-primary">${SVG.play} Resume Test</button>
+        </div>
+      ` : `
+        <article class="card">
+          <!-- SPOILER-FREE TOP ROW: ONLY Question Counter + Save + Mark for Review -->
+          <div class="flex-between mb-2">
+            <span class="pill pill-accent mono">Q ${s.currentIndex + 1} / ${s.questions.length}</span>
+            <div class="flex-row">
+              <button id="btn-timed-bm" class="btn btn-ghost" style="min-height:44px;padding:0 11px;">
+                ${isBm ? SVG.bookmarkFill : SVG.bookmark}
+                <span>${isBm ? 'Saved' : 'Save'}</span>
+              </button>
+              <button id="btn-timed-rev" class="btn ${isRev ? 'btn-warn' : 'btn-ghost'}" style="min-height:44px;padding:0 11px;">
+                ${SVG.flag}
+                <span>${isRev ? 'Marked' : 'Review'}</span>
+              </button>
+            </div>
+          </div>
+
+          <p class="q-stem">${q.stem}</p>
+          ${renderQuestionContent(q)}
+
+          <div class="opt-list">
+            ${q.options.map((opt, idx) => `
+              <button class="opt-btn timed-opt-btn ${sel === idx ? 'is-selected' : ''}" data-opt="${idx}">
+                <span class="opt-key">${letters[idx]}</span>
+                <span>${opt}</span>
+              </button>
+            `).join('')}
+
+            ${s.lockedMode === 'BPSC' ? `
+              <button class="opt-btn opt-e timed-opt-btn ${sel === 4 ? 'is-selected' : ''}" data-opt="4">
+                <span class="opt-key">E</span>
+                <span>Not Attempted (Safe Skip &middot; 0 Marks)</span>
+              </button>
+            ` : ''}
+          </div>
+
+          <div class="flex-between mt-3">
+            <button id="btn-t-prev" class="btn btn-ghost" ${s.currentIndex === 0 ? 'disabled' : ''}>${SVG.arrowLeft} Prev</button>
+            ${s.currentIndex < s.questions.length - 1
+              ? `<button id="btn-t-next" class="btn btn-primary">Next ${SVG.arrowRight}</button>`
+              : `<button id="btn-t-submit" class="btn btn-ok">${SVG.check} Submit Test</button>`}
+          </div>
+          ${s.currentIndex < s.questions.length - 1 ? `
+            <button id="btn-t-submit-early" class="btn btn-ghost btn-full mt-2">Submit Test (${ansCount}/${s.questions.length} Answered)</button>
+          ` : ''}
+        </article>
+      `}
+    </div>
+  `;
+
+  return `<div class="practice-layout">${mainCol}${renderSideRail()}</div>`;
+}
+
+function renderChallengeLobby() {
+  return `
+    <div class="practice-layout">
+      <div>
+        <div class="mode-bar">
+          <button class="mode-pill" id="m-endless">Endless</button>
+          <button class="mode-pill" id="m-mock">Mock</button>
+          <button class="mode-pill active" id="m-chal">Challenge</button>
+        </div>
+        ${renderStatsBar()}
+
+        <section class="card">
+          <h2 style="margin:0 0 8px;font-size:19px;">Friend Challenge — 15-Q Seeded Duel (18:00)</h2>
+          <p class="text-muted mb-3" style="font-size:14px;margin:0 0 12px;">
+            Book scope is encoded directly in the seed code (<strong>NCERT-ALL-####</strong>, <strong>NCERT-ANC-####</strong>, or <strong>NCERT-MED-####</strong>) so both friends always get the exact same 15 questions in identical order completely offline.
+          </p>
+
+          <label for="sel-chal-scope" class="mono text-muted" style="font-size:12px;font-weight:800;display:block;margin-bottom:6px;">CHALLENGE BOOK SCOPE (INDEPENDENT OF PRACTICE FILTER)</label>
+          <select id="sel-chal-scope" class="mb-3">
+            <option value="ALL" ${challengeScope === 'ALL' ? 'selected' : ''}>All NCERT (R. S. Sharma + Satish Chandra)</option>
+            <option value="ANC" ${challengeScope === 'ANC' ? 'selected' : ''}>R. S. Sharma — Ancient India Only</option>
+            <option value="MED" ${challengeScope === 'MED' ? 'selected' : ''}>Satish Chandra — Medieval India Only</option>
+          </select>
+
+          <div class="${state.examMode === 'BPSC' ? 'warn-box' : 'exp-box'} mb-3">
+            <strong>Scoring &amp; Lock Rules (${state.examMode} Mode):</strong><br>
+            ${state.examMode === 'UPSC'
+              ? '+2.00 Correct &middot; −0.66 Wrong &middot; 0 Skip. Mode &amp; scope lock once started.'
+              : '+1.00 Correct &middot; −0.33 Wrong &middot; Option E (Not Attempted) = 0 &middot; Unanswered Blank at Submit = −0.33. Mode &amp; scope lock once started.'}
+          </div>
+
+          <label for="inp-chal-seed" class="mono text-muted" style="font-size:12px;font-weight:800;display:block;margin-bottom:6px;">SEED CODE</label>
+          <div class="flex-row mb-2">
+            <input id="inp-chal-seed" type="text" value="${challengeCodeInput}" placeholder="NCERT-ALL-2026" style="flex:1;min-width:170px;font-family:var(--font-mono);font-weight:800;text-transform:uppercase;">
+            <button id="btn-roll-seed" class="btn btn-ghost">Roll New</button>
+          </div>
+          ${challengeErr ? `<div class="err-text mb-2">${challengeErr}</div>` : ''}
+
+          <div class="grid-2 mt-3">
+            <button id="btn-start-chal" class="btn btn-primary">Start 15-Q Challenge</button>
+            <button id="btn-copy-invite" class="btn btn-ok">${SVG.share} Copy WhatsApp Invite</button>
+          </div>
+        </section>
+      </div>
+      ${renderSideRail()}
+    </div>
+  `;
+}
+
+function renderProgressRing(done, total) {
+  const pct = Math.min(100, Math.round((done / Math.max(1, total)) * 100));
+  const r = 18;
+  const circ = 2 * Math.PI * r;
+  const offset = circ - (pct / 100) * circ;
+  return `
+    <div class="ring-wrap" aria-label="${pct}% completed">
+      <svg width="44" height="44" viewBox="0 0 44 44">
+        <circle cx="22" cy="22" r="${r}" fill="none" stroke="var(--surface-3)" stroke-width="4"></circle>
+        <circle cx="22" cy="22" r="${r}" fill="none" stroke="${pct >= 100 ? 'var(--ok)' : 'var(--accent)'}" stroke-width="4"
+          stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+          transform="rotate(-90 22 22)" stroke-linecap="round"></circle>
+      </svg>
+      <span class="ring-label">${done}</span>
+    </div>
+  `;
+}
+
+function renderChaptersScreen() {
+  const anc = STUDY_UNITS.filter(u => u.book === 'ancient');
+  const med = STUDY_UNITS.filter(u => u.book === 'medieval');
+
+  const renderGroup = (title, list) => `
+    <section class="card">
+      <h2 style="margin:0 0 12px;font-size:17px;">${title}</h2>
+      ${list.map(u => {
+        const done = (state.chapterProgress[u.key] || []).length;
+        return `
+          <div class="chapter-row">
+            <div class="flex-row" style="flex-wrap:nowrap;min-width:0;">
+              ${renderProgressRing(done, u.target)}
+              <div style="min-width:0;">
+                <div class="mono" style="font-size:12px;font-weight:800;color:var(--accent);">${u.label}</div>
+                <div style="font-weight:700;font-size:14px;">${u.title}</div>
+                <div class="text-muted" style="font-size:12px;">${done} unique questions practised</div>
+              </div>
+            </div>
+            <button class="btn btn-primary btn-unit-go" data-book="${u.book}" data-unit="${u.key}" style="flex-shrink:0;">Practice</button>
+          </div>
+        `;
+      }).join('')}
+    </section>
+  `;
+
+  return `
+    <div class="exp-box mb-3">
+      <strong>Coverage Scope:</strong> R. S. Sharma — <em>Ancient India</em> (Chapters 1–27, grouped into 9 study units) &amp; Satish Chandra — <em>Medieval India Part II</em> (Chapters XII–XIX). Tap any unit to jump into Endless Practice.
+    </div>
+    <div class="grid-2">
+      ${renderGroup('R. S. Sharma — Ancient India (Ch. 1–27)', anc)}
+      ${renderGroup('Satish Chandra — Medieval India Part II (Ch. XII–XIX)', med)}
+    </div>
+  `;
+}
+
+function renderDnaScreen() {
+  return `
+    <section class="card">
+      <span class="pill pill-warn mb-2">Illustrative Prep Guide — Not Official UPSC Data</span>
+      <h2 style="margin:4px 0 8px;font-size:19px;">UPSC Prelims Trend Guide (2023–2025 Papers &amp; 2026 Prep Strategy)</h2>
+      <p class="text-muted" style="font-size:14px;margin:0 0 14px;">
+        Based on recent UPSC CSE Prelims question framing and BPSC 72nd OMR rules, focus your NCERT revision on these four high-return habits:
+      </p>
+
+      <div class="grid-2">
+        <div class="exp-box">
+          <strong style="display:block;margin-bottom:4px;">1. Roman-Numeral &amp; Multi-Statement Precision</strong>
+          Read each statement independently. UPSC frequently swaps one administrative term (e.g., <em>samaharta</em> vs <em>sannidhata</em>, or <em>ijara</em> vs <em>zabti</em>) to flip a true NCERT sentence into a trap.
+        </div>
+        <div class="exp-box">
+          <strong style="display:block;margin-bottom:4px;">2. Statement-I / Statement-II Causal Logic</strong>
+          Verify both statements separately first, then ask "Does Statement-II explain <em>why</em> Statement-I happened?" (e.g., tin scarcity explaining absence of a proper Bronze Age).
+        </div>
+        <div class="exp-box">
+          <strong style="display:block;margin-bottom:4px;">3. NCERT Technical Terms &amp; Social History</strong>
+          Prioritize exact terms from R. S. Sharma (<em>vishti, gaulmika, agraharika, enadi, sataka</em>) and Satish Chandra (<em>ray, patta, jama-dami, du-aspah sih-aspah, khudkasht, zawabit</em>).
+        </div>
+        <div class="exp-box">
+          <strong style="display:block;margin-bottom:4px;">4. BPSC Option-E vs Blank Discipline</strong>
+          In BPSC mode, an unbubbled blank deducts <strong>−0.33</strong>. Always bubble <strong>Option E (Not Attempted)</strong> when skipping to lock in 0 penalty.
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function renderMistakesScreen() {
+  const st = state.stats[state.examMode];
+  const list = mistakesSubTab === 'wrong' ? state.mistakes : state.bookmarks;
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+
+  return `
+    ${renderStatsBar()}
+
+    <div class="flex-between mb-3">
+      <div class="exam-toggle">
+        <button class="exam-btn m-sub-btn ${mistakesSubTab === 'wrong' ? 'active' : ''}" data-mtab="wrong">Wrong (${state.mistakes.length})</button>
+        <button class="exam-btn m-sub-btn ${mistakesSubTab === 'bookmarks' ? 'active' : ''}" data-mtab="bookmarks">Saved (${state.bookmarks.length})</button>
+      </div>
+      <div class="flex-row">
+        <button id="btn-reattempt-wrong" class="btn btn-primary" ${state.mistakes.length === 0 ? 'disabled' : ''}>Re-attempt Wrong Only</button>
+        <button id="btn-open-reset" class="btn btn-ghost">Reset ${state.examMode} Stats</button>
+      </div>
+    </div>
+
+    ${list.length ? list.map(entry => {
+      const q = entry.q;
+      return `
+        <article class="card">
+          <div class="flex-between mb-2">
+            <span class="pill ${mistakesSubTab === 'wrong' ? 'pill-err' : 'pill-accent'}">
+              ${mistakesSubTab === 'wrong' ? `Your Choice: ${letters[entry.userChoice] || '?'}` : 'Saved Bookmark'}
+            </span>
+            <button class="btn btn-ghost btn-rm-entry" data-id="${q.id}" style="min-height:44px;padding:0 12px;">Remove</button>
+          </div>
+          <p class="q-stem">${q.stem}</p>
+          ${renderQuestionContent(q)}
+          <div class="exp-box">
+            <div style="color:var(--ok);font-weight:700;margin-bottom:6px;">Correct Answer: (${letters[q.correctIndex]}) ${q.options[q.correctIndex]}</div>
+            ${q.explanation} <strong>(${q.cite})</strong>
+          </div>
+        </article>
+      `;
+    }).join('') : `
+      <section class="card" style="text-align:center;padding:34px 20px;">
+        <h3 style="margin:0 0 8px;">${mistakesSubTab === 'wrong' ? 'No Wrong Answers Logged Yet' : 'No Saved Bookmarks Yet'}</h3>
+        <p class="text-muted mb-3" style="font-size:14px;">
+          ${mistakesSubTab === 'wrong'
+            ? 'Any incorrect answer in Endless, Mock, or Challenge is saved here automatically with its full NCERT explanation.'
+            : 'Tap Save on any question to build your personal revision deck.'}
+        </p>
+        <button id="btn-empty-cta" class="btn btn-primary">Start Endless Practice</button>
+      </section>
+    `}
+  `;
+}
+
+/* ============================================================================
+   11. ACCESSIBLE MODALS (ESCAPE CLOSES, ARIA-MODAL, SUBMIT GUARD, PALETTE)
+   ============================================================================ */
+function closeModal() {
+  document.getElementById('modal-slot').innerHTML = '';
+}
+
+function openFilterModal() {
+  if (isChallengeLocked()) { showToast('Filters are locked during Challenge'); return; }
+  const slot = document.getElementById('modal-slot');
+  slot.innerHTML = `
+    <div class="modal-backdrop" id="modal-bg" role="dialog" aria-modal="true" aria-label="Filter Questions">
+      <div class="modal-box">
+        <div class="flex-between mb-3">
+          <h3 style="margin:0;font-size:17px;">Filter Practice Pool</h3>
+          <button class="icon-btn" id="btn-m-close" aria-label="Close">${SVG.cross}</button>
+        </div>
+        <div class="mb-3">
+          <label for="f-book" class="mono text-muted" style="font-size:12px;font-weight:800;display:block;margin-bottom:6px;">BOOK SCOPE</label>
+          <select id="f-book">
+            <option value="all" ${state.filters.book === 'all' ? 'selected' : ''}>All NCERT (Ancient + Medieval)</option>
+            <option value="ancient" ${state.filters.book === 'ancient' ? 'selected' : ''}>R. S. Sharma — Ancient India</option>
+            <option value="medieval" ${state.filters.book === 'medieval' ? 'selected' : ''}>Satish Chandra — Medieval India</option>
+          </select>
+        </div>
+        <div class="grid-2">
+          <button id="btn-f-reset" class="btn btn-ghost">Reset</button>
+          <button id="btn-f-apply" class="btn btn-primary">Apply &amp; Practice</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-bg').onclick = e => { if (e.target.id === 'modal-bg') closeModal(); };
+  document.getElementById('btn-m-close').onclick = closeModal;
+  document.getElementById('btn-f-reset').onclick = () => {
+    state.filters = { book: 'all', chapter: 'all' };
+    persist(); closeModal();
+    endlessQ = drawQuestion(Math.random, 'all', 'all', endlessUsed);
+    endlessAns = null;
+    navigateTo('#/practice');
+  };
+  document.getElementById('btn-f-apply').onclick = () => {
+    state.filters = { book: document.getElementById('f-book').value, chapter: 'all' };
+    persist(); closeModal();
+    endlessQ = drawQuestion(Math.random, state.filters.book, 'all', endlessUsed);
+    endlessAns = null;
+    navigateTo('#/practice');
+  };
+}
+
+function openSubmitConfirmModal() {
+  const s = state.activeSession;
+  if (!s || s.submitted) return;
+  const total = s.questions.length;
+  const answered = Object.keys(s.answers).length;
+  const blanks = total - answered;
+  const marked = Object.values(s.reviewFlags).filter(Boolean).length;
+
+  const slot = document.getElementById('modal-slot');
+  slot.innerHTML = `
+    <div class="modal-backdrop" id="modal-bg" role="dialog" aria-modal="true" aria-label="Confirm Test Submission">
+      <div class="modal-box">
+        <div class="flex-between mb-3">
+          <h3 style="margin:0;font-size:18px;">Submit ${s.type === 'challenge' ? 'Challenge' : 'Mock Test'}?</h3>
+          <button class="icon-btn" id="btn-m-close" aria-label="Close">${SVG.cross}</button>
+        </div>
+        <div class="exp-box mb-3 mono" style="font-size:13.5px;line-height:1.8;">
+          Answered: <strong>${answered}</strong> / ${total}<br>
+          Unanswered (Blank): <strong>${blanks}</strong><br>
+          Marked for Review: <strong>${marked}</strong>
+        </div>
+        ${s.lockedMode === 'BPSC' && blanks > 0 ? `
+          <div class="warn-box mb-3">
+            BPSC Blank Penalty Active: ${blanks} unanswered question(s) will deduct −0.33 each. Cancel and mark Option E (Not Attempted) for 0 penalty.
+          </div>
+        ` : ''}
+        <div class="grid-2">
+          <button id="btn-sub-cancel" class="btn btn-ghost">Cancel</button>
+          <button id="btn-sub-confirm" class="btn btn-ok">${SVG.check} Confirm Submit</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-bg').onclick = e => { if (e.target.id === 'modal-bg') closeModal(); };
+  document.getElementById('btn-m-close').onclick = closeModal;
+  document.getElementById('btn-sub-cancel').onclick = closeModal;
+  document.getElementById('btn-sub-confirm').onclick = () => { closeModal(); finalizeSubmit(false); };
+}
+
+function openPaletteModal() {
+  const s = state.activeSession;
+  if (!s) return;
+  const slot = document.getElementById('modal-slot');
+  slot.innerHTML = `
+    <div class="modal-backdrop" id="modal-bg" role="dialog" aria-modal="true" aria-label="Question Palette">
+      <div class="modal-box">
+        <div class="flex-between mb-3">
+          <h3 style="margin:0;font-size:17px;">Question Palette (${Object.keys(s.answers).length}/${s.questions.length})</h3>
+          <button class="icon-btn" id="btn-m-close" aria-label="Close">${SVG.cross}</button>
+        </div>
+        <div class="flex-row mb-3" style="font-size:12px;">
+          <span class="pill pill-ok">✓ Answered</span>
+          <span class="pill pill-warn">★ Review</span>
+          <span class="pill">— Blank</span>
+        </div>
+        <div class="palette-grid mb-3">
+          ${s.questions.map((_, i) => {
+            const isAns = Object.prototype.hasOwnProperty.call(s.answers, i);
+            const isRev = !!s.reviewFlags[i];
+            const sym = isAns && isRev ? '✓★' : isRev ? '★' : isAns ? '✓' : '—';
+            const cls = (i === s.currentIndex ? 'cur ' : '') + (isRev ? 'rev' : isAns ? 'ans' : '');
+            return `<button class="pal-btn mod-pal-btn ${cls}" data-qidx="${i}"><span>${i + 1}</span><span style="font-size:10px;">${sym}</span></button>`;
+          }).join('')}
+        </div>
+        <button id="btn-pal-sub" class="btn btn-ok btn-full">${SVG.check} Submit Test</button>
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-bg').onclick = e => { if (e.target.id === 'modal-bg') closeModal(); };
+  document.getElementById('btn-m-close').onclick = closeModal;
+  document.querySelectorAll('.mod-pal-btn').forEach(b => {
+    b.onclick = () => {
+      s.currentIndex = parseInt(b.getAttribute('data-qidx'), 10);
+      persist(); closeModal(); render();
+    };
+  });
+  document.getElementById('btn-pal-sub').onclick = () => { closeModal(); openSubmitConfirmModal(); };
+}
+
+function openLeaveModal() {
+  const slot = document.getElementById('modal-slot');
+  slot.innerHTML = `
+    <div class="modal-backdrop" role="dialog" aria-modal="true" aria-label="Leave Test Confirmation">
+      <div class="modal-box">
+        <h3 style="margin:0 0 8px;font-size:18px;">Leave this test?</h3>
+        <p class="text-muted mb-3" style="font-size:14px;">Your progress and timer are saved. You can resume anytime from Practice.</p>
+        <div class="grid-2">
+          <button id="btn-leave-stay" class="btn btn-primary">Stay</button>
+          <button id="btn-leave-go" class="btn btn-ghost">Leave</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('btn-leave-stay').onclick = () => {
+    pendingLeaveRoute = null; closeModal(); startTimer();
+  };
+  document.getElementById('btn-leave-go').onclick = () => {
+    const dest = pendingLeaveRoute || '#/practice';
+    pendingLeaveRoute = null; persist(); closeModal();
+    window.location.hash = dest; currentRoute = dest; onRouteEnter();
+  };
+}
+
+function openCopyModal(text) {
+  const slot = document.getElementById('modal-slot');
+  slot.innerHTML = `
+    <div class="modal-backdrop" id="modal-bg" role="dialog" aria-modal="true" aria-label="Copy Text">
+      <div class="modal-box">
+        <div class="flex-between mb-2">
+          <h3 style="margin:0;font-size:16px;">Long-press to copy</h3>
+          <button class="icon-btn" id="btn-m-close" aria-label="Close">${SVG.cross}</button>
+        </div>
+        <textarea id="ta-copy" rows="4" readonly>${text}</textarea>
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-bg').onclick = e => { if (e.target.id === 'modal-bg') closeModal(); };
+  document.getElementById('btn-m-close').onclick = closeModal;
+  const ta = document.getElementById('ta-copy'); ta.focus(); ta.select();
+}
+
+function openResetModal() {
+  const slot = document.getElementById('modal-slot');
+  slot.innerHTML = `
+    <div class="modal-backdrop" id="modal-bg" role="dialog" aria-modal="true" aria-label="Reset Stats">
+      <div class="modal-box">
+        <h3 style="margin:0 0 8px;font-size:18px;color:var(--err);">Reset ${state.examMode} Stats?</h3>
+        <p class="text-muted mb-3" style="font-size:14px;">This resets your ${state.examMode} lifetime stats. Your other exam mode scoreboard, mistakes, and bookmarks remain safe.</p>
+        <div class="grid-2">
+          <button id="btn-r-cancel" class="btn btn-ghost">Cancel</button>
+          <button id="btn-r-ok" class="btn btn-err">Reset ${state.examMode}</button>
+        </div>
+      </div>
+    </div>
+  `;
+  document.getElementById('modal-bg').onclick = e => { if (e.target.id === 'modal-bg') closeModal(); };
+  document.getElementById('btn-r-cancel').onclick = closeModal;
+  document.getElementById('btn-r-ok').onclick = () => {
+    state.stats[state.examMode] = emptyStats();
+    persist(); closeModal(); showToast(`${state.examMode} stats reset`); render();
+  };
+}
+
+/* ============================================================================
+   12. MASTER RENDER & EVENT BINDING
+   ============================================================================ */
+function render() {
+  syncChrome();
+  renderBanners();
+  const root = document.getElementById('app-root');
+  if (currentRoute === '#/practice') root.innerHTML = renderPracticeScreen();
+  else if (currentRoute === '#/mock') root.innerHTML = renderTimedScreen('mock');
+  else if (currentRoute === '#/challenge') root.innerHTML = renderTimedScreen('challenge');
+  else if (currentRoute === '#/chapters') root.innerHTML = renderChaptersScreen();
+  else if (currentRoute === '#/dna') root.innerHTML = renderDnaScreen();
+  else root.innerHTML = renderMistakesScreen();
+  bindEvents();
+}
+
+function answerEndless(sel) {
+  if (endlessAns || !endlessQ) return;
+  const isSkip = sel === 4 || sel === -1;
+  const isRight = !isSkip && sel === endlessQ.correctIndex;
+  endlessAns = { selected: sel, isRight };
+
+  const st = state.stats[state.examMode];
+  st.seen += 1;
+  recordChapterProgress(endlessQ);
+  if (isSkip) {
+    st.safeSkipped += 1;
+  } else {
+    st.attempted += 1;
+    if (isRight) {
+      st.correct += 1;
+      st.net = round2(st.net + (state.examMode === 'UPSC' ? 2.0 : 1.0));
+    } else {
+      st.wrong += 1;
+      st.net = round2(st.net - (state.examMode === 'UPSC' ? 0.66 : 0.33));
+      if (!state.mistakes.some(m => m.q.id === endlessQ.id)) {
+        state.mistakes.unshift({ q: endlessQ, userChoice: sel, ts: Date.now() });
+        if (state.mistakes.length > 120) state.mistakes.pop();
+      }
+    }
+  }
+  persist();
+  render();
+}
+
+function toggleBookmarkFor(q) {
+  if (!q) return;
+  const idx = state.bookmarks.findIndex(b => b.q.id === q.id);
+  if (idx > -1) { state.bookmarks.splice(idx, 1); showToast('Removed from Saved'); }
+  else { state.bookmarks.unshift({ q, ts: Date.now() }); showToast('Saved to Bookmarks'); }
+  persist();
+  render();
+}
+
+function bindEvents() {
+  const bDS = document.getElementById('btn-dismiss-store');
+  if (bDS) bDS.onclick = () => { dismissedStorageNotice = true; renderBanners(); };
+
+  const bRes = document.getElementById('btn-resume-sess');
+  if (bRes && state.activeSession) bRes.onclick = () => navigateTo('#/' + state.activeSession.type);
+
+  const mEnd = document.getElementById('m-endless');
+  const mMock = document.getElementById('m-mock');
+  const mChal = document.getElementById('m-chal');
+  if (mEnd) mEnd.onclick = () => navigateTo('#/practice');
+  if (mMock) mMock.onclick = () => navigateTo('#/mock');
+  if (mChal) mChal.onclick = () => navigateTo('#/challenge');
+
+  // Quick Book Filters
+  document.querySelectorAll('.qf-book').forEach(b => {
+    b.onclick = () => {
+      state.filters.book = b.getAttribute('data-book');
+      state.filters.chapter = 'all';
+      persist();
+      endlessQ = drawQuestion(Math.random, state.filters.book, 'all', endlessUsed);
+      endlessAns = null;
+      render();
+    };
+  });
+  const bClrU = document.getElementById('btn-clr-unit');
+  if (bClrU) bClrU.onclick = () => {
+    state.filters.chapter = 'all';
+    persist();
+    endlessQ = drawQuestion(Math.random, state.filters.book, 'all', endlessUsed);
+    endlessAns = null;
+    render();
+  };
+
+  // Endless Controls
+  document.querySelectorAll('.end-opt-btn').forEach(b => {
+    b.onclick = () => answerEndless(parseInt(b.getAttribute('data-opt'), 10));
+  });
+  const bESkip = document.getElementById('btn-end-skip');
+  if (bESkip) bESkip.onclick = () => answerEndless(-1);
+  const bENext = document.getElementById('btn-end-next');
+  if (bENext) bENext.onclick = () => {
+    endlessCounter++;
+    endlessQ = drawQuestion(Math.random, state.filters.book, state.filters.chapter, endlessUsed);
+    endlessAns = null;
+    render();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
+  const bEBm = document.getElementById('btn-end-bm');
+  if (bEBm) bEBm.onclick = () => toggleBookmarkFor(endlessQ);
+
+  // Mock & Challenge Launch
+  const bLMock = document.getElementById('btn-launch-mock');
+  if (bLMock) bLMock.onclick = startMock;
+  const bNewMock = document.getElementById('btn-new-mock');
+  if (bNewMock) bNewMock.onclick = startMock;
+  const bExitRev = document.getElementById('btn-exit-review');
+  if (bExitRev) bExitRev.onclick = () => { state.activeSession = null; persist(); navigateTo('#/practice', true); };
+
+  const bShareRes = document.getElementById('btn-share-res');
+  if (bShareRes && state.activeSession && state.activeSession.result) {
+    bShareRes.onclick = () => {
+      const s = state.activeSession;
+      const r = s.result;
+      copyTextSafe(`Elena — Infinity NCERT History (${s.seed} · ${s.lockedMode})\nNet Score: ${r.net.toFixed(2)} | Right: ${r.correct}/${s.questions.length} | Wrong: ${r.wrong}\nBeat my score using Seed: ${s.seed}`);
+    };
+  }
+
+  document.querySelectorAll('.res-flt').forEach(b => {
+    b.onclick = () => { resultFilter = b.getAttribute('data-rf'); render(); };
+  });
+
+  // Active Timed Controls
+  document.querySelectorAll('.timed-opt-btn').forEach(b => {
+    b.onclick = () => {
+      const s = state.activeSession;
+      if (!s || s.submitted || s.paused) return;
+      s.answers[s.currentIndex] = parseInt(b.getAttribute('data-opt'), 10);
+      persist(); render();
+    };
+  });
+  const bPause = document.getElementById('btn-pause-toggle');
+  if (bPause && state.activeSession) bPause.onclick = () => {
+    state.activeSession.paused = !state.activeSession.paused;
+    if (state.activeSession.paused) stopTimer(); else startTimer();
+    persist(); render();
+  };
+  const bResOv = document.getElementById('btn-resume-overlay');
+  if (bResOv && state.activeSession) bResOv.onclick = () => {
+    state.activeSession.paused = false; startTimer(); persist(); render();
+  };
+  const bTBm = document.getElementById('btn-timed-bm');
+  if (bTBm && state.activeSession) bTBm.onclick = () => toggleBookmarkFor(state.activeSession.questions[state.activeSession.currentIndex]);
+  const bTRev = document.getElementById('btn-timed-rev');
+  if (bTRev && state.activeSession) bTRev.onclick = () => {
+    const i = state.activeSession.currentIndex;
+    state.activeSession.reviewFlags[i] = !state.activeSession.reviewFlags[i];
+    persist(); render();
+  };
+  const bTPrev = document.getElementById('btn-t-prev');
+  if (bTPrev) bTPrev.onclick = () => { state.activeSession.currentIndex--; persist(); render(); };
+  const bTNext = document.getElementById('btn-t-next');
+  if (bTNext) bTNext.onclick = () => { state.activeSession.currentIndex++; persist(); render(); };
+  const bTSub = document.getElementById('btn-t-submit');
+  if (bTSub) bTSub.onclick = openSubmitConfirmModal;
+  const bTSubE = document.getElementById('btn-t-submit-early');
+  if (bTSubE) bTSubE.onclick = openSubmitConfirmModal;
+  const bPal = document.getElementById('btn-open-pal');
+  if (bPal) bPal.onclick = openPaletteModal;
+
+  document.querySelectorAll('.rail-pal-btn').forEach(b => {
+    b.onclick = () => {
+      if (!state.activeSession) return;
+      state.activeSession.currentIndex = parseInt(b.getAttribute('data-qidx'), 10);
+      persist(); render();
+    };
+  });
+
+  // Challenge Lobby
+  const selScope = document.getElementById('sel-chal-scope');
+  if (selScope) selScope.onchange = e => {
+    challengeScope = e.target.value;
+    const num = (challengeCodeInput.match(/(\d{4})$/) || [null, '2026'])[1];
+    challengeCodeInput = `NCERT-${challengeScope}-${num}`;
+    challengeErr = '';
+    render();
+  };
+  const inpSeed = document.getElementById('inp-chal-seed');
+  if (inpSeed) inpSeed.oninput = e => { challengeCodeInput = e.target.value; challengeErr = ''; };
+  const bRoll = document.getElementById('btn-roll-seed');
+  if (bRoll) bRoll.onclick = () => {
+    challengeCodeInput = `NCERT-${challengeScope}-${1000 + Math.floor(Math.random() * 9000)}`;
+    challengeErr = '';
+    render();
+  };
+  const bStartC = document.getElementById('btn-start-chal');
+  if (bStartC) bStartC.onclick = () => startChallenge(challengeCodeInput);
+  const bCopyInv = document.getElementById('btn-copy-invite');
+  if (bCopyInv) bCopyInv.onclick = () => {
+    const p = parseSeedCode(challengeCodeInput);
+    if (!p.valid) {
+      challengeErr = 'Invalid seed code. Use NCERT-ALL-####, NCERT-ANC-####, or NCERT-MED-####.';
+      render(); return;
+    }
+    copyTextSafe(`Elena — Infinity NCERT History Challenge!\nSeed Code: ${p.code} (${state.examMode} Mode)\nExact same 15 offline NCERT questions. Enter the code and let's compare scores!`);
+  };
+
+  // Chapters
+  document.querySelectorAll('.btn-unit-go').forEach(b => {
+    b.onclick = () => {
+      if (isChallengeLocked()) { showToast('Locked during active Challenge'); return; }
+      state.filters.book = b.getAttribute('data-book');
+      state.filters.chapter = b.getAttribute('data-unit');
+      persist();
+      endlessQ = drawQuestion(Math.random, state.filters.book, state.filters.chapter, endlessUsed);
+      endlessAns = null;
+      navigateTo('#/practice');
+    };
+  });
+
+  // Mistakes
+  document.querySelectorAll('.m-sub-btn').forEach(b => {
+    b.onclick = () => { mistakesSubTab = b.getAttribute('data-mtab'); render(); };
+  });
+  document.querySelectorAll('.btn-rm-entry').forEach(b => {
+    b.onclick = () => {
+      const id = b.getAttribute('data-id');
+      if (mistakesSubTab === 'wrong') state.mistakes = state.mistakes.filter(x => x.q.id !== id);
+      else state.bookmarks = state.bookmarks.filter(x => x.q.id !== id);
+      persist(); render();
+    };
+  });
+  const bReatt = document.getElementById('btn-reattempt-wrong');
+  if (bReatt) bReatt.onclick = () => {
+    if (!state.mistakes.length) return;
+    endlessQ = state.mistakes[0].q;
+    endlessAns = null;
+    navigateTo('#/practice');
+  };
+  const bOpenReset = document.getElementById('btn-open-reset');
+  if (bOpenReset) bOpenReset.onclick = openResetModal;
+  const bEmptyCta = document.getElementById('btn-empty-cta');
+  if (bEmptyCta) bEmptyCta.onclick = () => navigateTo('#/practice');
+}
+
+/* ============================================================================
+   13. STATIC GLOBAL LISTENERS, KEYBOARD SHORTCUTS & BOOTSTRAP
+   ============================================================================ */
+document.querySelectorAll('.nav-btn').forEach(b => {
+  b.onclick = () => navigateTo(b.getAttribute('data-route'));
+});
+document.getElementById('brand-link').onclick = e => { e.preventDefault(); navigateTo('#/practice'); };
+
+document.querySelectorAll('.exam-btn[data-exam]').forEach(b => {
+  b.onclick = () => {
+    if (isChallengeLocked()) { showToast('Exam mode locked during Challenge'); return; }
+    const next = b.getAttribute('data-exam');
+    if (next !== state.examMode) {
+      state.examMode = next;
+      persist();
+      showToast(`Switched to ${next} (separate scoreboard)`);
+      render();
+    }
+  };
+});
+
+document.getElementById('btn-open-filter').onclick = openFilterModal;
+document.getElementById('btn-toggle-theme').onclick = () => {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  persist(); render();
+};
+
+// Desktop Keyboard Shortcuts (Ignored inside inputs/selects)
+document.addEventListener('keydown', e => {
+  const tag = (e.target && e.target.tagName) || '';
+  if (e.key === 'Escape') { closeModal(); return; }
+  if (tag === 'INPUT' || tag === 'SELECT' || tag === 'TEXTAREA') return;
+  if (document.getElementById('modal-slot').innerHTML.trim() !== '') return;
+
+  const k = e.key.toLowerCase();
+  if (currentRoute === '#/practice' && endlessQ) {
+    if (!endlessAns) {
+      if (k === 'a') answerEndless(0);
+      else if (k === 'b' && e.shiftKey) toggleBookmarkFor(endlessQ);
+      else if (k === 'b') answerEndless(1);
+      else if (k === 'c') answerEndless(2);
+      else if (k === 'd') answerEndless(3);
+      else if (k === 'e' && state.examMode === 'BPSC') answerEndless(4);
+      else if (k === 's') answerEndless(state.examMode === 'BPSC' ? 4 : -1);
+    } else if (k === 'n' || e.key === 'ArrowRight') {
+      endlessCounter++;
+      endlessQ = drawQuestion(Math.random, state.filters.book, state.filters.chapter, endlessUsed);
+      endlessAns = null;
+      render();
+    }
+  } else if (isTimedRoute(currentRoute) && state.activeSession && !state.activeSession.submitted) {
+    const s = state.activeSession;
+    if (k === 'p') {
+      s.paused = !s.paused;
+      if (s.paused) stopTimer(); else startTimer();
+      persist(); render();
+      return;
+    }
+    if (s.paused) return;
+    if (k === 'a') { s.answers[s.currentIndex] = 0; persist(); render(); }
+    else if (k === 'b') { s.answers[s.currentIndex] = 1; persist(); render(); }
+    else if (k === 'c') { s.answers[s.currentIndex] = 2; persist(); render(); }
+    else if (k === 'd') { s.answers[s.currentIndex] = 3; persist(); render(); }
+    else if (k === 'e' && s.lockedMode === 'BPSC') { s.answers[s.currentIndex] = 4; persist(); render(); }
+    else if (k === 'm') { s.reviewFlags[s.currentIndex] = !s.reviewFlags[s.currentIndex]; persist(); render(); }
+    else if ((k === 'n' || e.key === 'ArrowRight') && s.currentIndex < s.questions.length - 1) {
+      s.currentIndex++; persist(); render();
+    }
+  }
+});
+
+window.addEventListener('DOMContentLoaded', () => {
+  currentRoute = cleanRoute(window.location.hash);
+  if (!window.location.hash) history.replaceState(null, '', currentRoute);
+  onRouteEnter();
+  document.getElementById('skeleton-loader').classList.add('hidden');
+  document.getElementById('main-wrap').classList.remove('hidden');
+});
+</script>
+</body>
+</html>
